@@ -1,0 +1,65 @@
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { worksData } from '../data/worksData';
+import { useLanguage } from '../context/LanguageContext';
+import MarkdownRenderer from '../components/MarkdownRenderer';
+import '../styles/markdown.css';
+
+const WorkDetail = () => {
+  const { id } = useParams();
+  const { lang } = useLanguage();
+  const [content, setContent] = useState('');
+  const work = worksData.find(w => w.id === id);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (work) {
+      const folder = work.folder;
+      const file = typeof work.fileName === 'object' ? work.fileName[lang] : work.fileName;
+      
+      fetch(`/posts/works/${folder}/${file}`)
+        .then(res => {
+          if (!res.ok) throw new Error('File not found');
+          return res.text();
+        })
+        .then(text => setContent(text))
+        .catch(err => setContent('Content not available in this language.'));
+    }
+  }, [work, lang]);
+
+  if (!work) return <div className="layout-container">Project not found.</div>;
+
+  return (
+    <main className="work-detail-page">
+      <article className="layout-container">
+        
+        {/* 헤더 영역: 웹(3-10컬럼) / 모바일(1-4컬럼) */}
+        <header className="detail-header">
+          <h1 className="h1">
+            {typeof work.title === 'object' ? work.title[lang] : work.title}
+          </h1>
+          
+          <div className="meta-info">
+            <div className="meta-item">
+              <p className="caption label">Period</p>
+              <p className="caption value">{work.period}</p>
+            </div>
+
+            <div className="meta-item">
+              <p className="caption label">Role</p>
+              <p className="caption value">{work.category}</p>
+            </div>
+          </div>
+        </header>
+
+        {/* 본문 영역: MarkdownRenderer가 이 안에서 100%로 작동함 */}
+        <div className="detail-body">
+          <MarkdownRenderer content={content} />
+        </div>
+
+      </article>
+    </main>
+  );
+};
+
+export default WorkDetail;
