@@ -1,4 +1,23 @@
+# 의존성 파일 (배포 에러의 주범, 절대 올리면 안 됨)
 node_modules/
-build/
+/jspm_packages/
+
+# 빌드 결과물 (배포 시 Netlify가 직접 생성함)
+/build
+/dist
+
+# 환경 변수 (API 키 등 보안이 필요한 파일)
 .env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 로그 파일
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 시스템 파일 (맥/윈도우 설정 파일)
 .DS_Store
+Thumbs.db
