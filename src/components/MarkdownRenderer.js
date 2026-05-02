@@ -194,8 +194,7 @@ const MarkdownRenderer = ({ content }) => {
             return <p className="body-text" {...props}>{children}</p>;
           },
           
-          img: ({node, ...props}) => <img className="content-image" {...props} loading="lazy" />
-        }}
+img: ({node, ...props}) => <img className="content-image" alt={props.alt || ""} {...props} loading="lazy" />        }}
       >
         {content}
       </ReactMarkdown>
