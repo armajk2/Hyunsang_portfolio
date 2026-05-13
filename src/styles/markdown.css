@@ -1,5 +1,48 @@
 /* --- 1. Layout Base (WorkDetail Page) --- */
 /* --- Blog Page Layout Logic --- */
+
+/* 1. 기본 마크다운 이미지 곡률 적용 */
+.markdown-content .content-image {
+    border-radius: 4px;
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(255, 0, 0, 0.05);
+}
+
+/* 3. 비디오 플레이어 곡률 적용 */
+.video-container video {
+    border-radius: 4px;
+    width: 100%;
+}
+
+/* 4. 그리드나 캐러셀 내부의 아이템들도 둥글게 (이미 클래스에 적용됨) */
+.carousel-item img,
+.grid-2-column img,
+.grid-item img {
+    border-radius: 4px;
+}
+
+.layout-container {
+    padding: 0 var(--m-side);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    margin-bottom: var(--s-6);
+    width: 100%;
+}
+
+.footer-main > div,
+.footer-main .footer-content {
+    /* 2번 기둥부터 시작해서 10칸을 차지 (2부터 12번 라인까지) */
+    grid-column: 2 / span 10 !important;
+    
+    /* "Clear"한 정렬을 위해 필요시 추가 */
+    width: 100%;
+}
+
+
+
 .blog-page-wrapper {
     margin-top: var(--s-4);
 }
@@ -91,7 +134,6 @@
 .blog-title {
     font-size: clamp(2rem, 5vw, 3.5rem);
     letter-spacing: -0.04em;
-    margin-bottom: var(--s-4);
 }
 
 .blog-meta {
@@ -162,17 +204,20 @@
     padding-bottom: var(--s-10);
 }
 
-/* [1] 레이아웃: 웹 12컬럼 중 중앙 8칸(3~10) / 목차 2칸(11~12) */
-.blog-detail-body,
-.blog-detail-header {
+/* [WEB/TABLET] 12컬럼 중 중앙 8칸(Column 3 ~ 10) 점유 */
+.detail-body {
     grid-column: 3 / span 8;
-    /* 3번 기둥부터 8칸 점유 */
     width: 100%;
 }
 
-.blog-detail-header {
-    margin-top: var(--s-2);
+.detail-header {
+    grid-column: 3 / span 8;
+    width: 100%;
+    margin-top: var(--s-3);
     margin-bottom: var(--s-4);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .blog-title {
@@ -180,26 +225,7 @@
     font-size: clamp(2rem, 4.5vw, 3.2rem);
     line-height: 1.15;
     letter-spacing: -0.04em;
-    margin-bottom: var(--s-4);
     word-break: keep-all;
-}
-
-.blog-meta-bar {
-    width: 100%;
-    border-top: 1px solid var(--clr-text-main);
-    padding-top: var(--s-3);
-    display: flex;
-    align-items: center;
-}
-
-/* [2] 본문 스타일: 현상님의 60% Rule 적용 */
-.blog-detail-body .blog-p {
-    width: 100%;
-    max-width: 66% !important;
-    /* 웹에서 가독성을 위한 너비 제한 */
-    margin-bottom: var(--s-5);
-    line-height: 1.8;
-    color: var(--clr-text-main);
 }
 
 /* 이미지 및 구분선 */
@@ -274,33 +300,18 @@
     padding-bottom: var(--s-4);
 }
 
-/* [WEB/TABLET] 12컬럼 중 중앙 8칸(Column 3 ~ 10) 점유 */
-.detail-body,
-.detail-header {
-    grid-column: 3 / span 8;
-    width: 100%;
-}
-
-.detail-header {
-    margin-top: var(--s-2);
-    margin-bottom: var(--s-4);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
 .meta-info {
     display: flex;
     gap: var(--s-6);
     border-top: 1px solid var(--clr-line);
-    padding-top: var(--s-3);
+    padding-top: var(--s-2);
     margin-top: var(--s-3);
     width: 100%;
 }
 
 .meta-item {
     display: flex;
-    gap: var(--s-2);
+    gap: var(--s-3);
     align-items: center;
 }
 
@@ -324,7 +335,6 @@
 /* [중요] 텍스트 및 미디어 공통: 부모 영역(8칸/4칸)을 100% 채움 */
 .markdown-content .body-text,
 .markdown-content .carousel-container,
-.markdown-content .comparison-slider,
 .markdown-content .grid-2-column,
 .markdown-content .grid-archive-6,
 .markdown-content .info-toggle,
@@ -403,35 +413,6 @@
     scroll-snap-align: start;
 }
 
-.markdown-content .comparison-slider {
-    position: relative;
-    aspect-ratio: 16/9;
-    overflow: hidden;
-    background-color: var(--clr-line);
-}
-.markdown-content .slider-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    overflow: hidden;
-    border-right: 1.5px solid white;
-}
-.markdown-content .slider-handle {
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.2);
-}
-
 .markdown-content .info-toggle {
     border-top: 1px solid var(--clr-line);
     padding: var(--s-4) 0;
@@ -466,7 +447,6 @@
     /* 1. 모든 요소를 4단 그리드 규격 안에 가둠 */
     .markdown-content .body-text,
     .markdown-content .carousel-container,
-    .markdown-content .comparison-slider,
     .markdown-content .content-image,
     .markdown-content .grid-2-column,
     .markdown-content .grid-archive-6,
@@ -475,7 +455,6 @@
     .markdown-content .video-container,
     .markdown-content blockquote,
     .markdown-content p {
-        /* 부모 그리드(layout-container)의 4칸을 다 쓰도록 설정 */
         grid-column: 1 / span 4 !important;
 
         /* 너비는 부모 박스(그리드 영역) 안에서 100% */
@@ -518,16 +497,15 @@
     /* 1. 리스트 컨테이너가 4칸 전체를 점유 */
     /* 1. 블로그 리스트 컨테이너: 4칸 그리드를 강제로 가로질러 점유 */
     .blog-list-container {
-        grid-column: 1 / -1 !important;
-        /* 1번부터 마지막 기둥까지 꽉 채움 */
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        max-width: 100% !important;
-
-        /* 위치 초기화 */
-        margin-left: 0 !important;
-        margin-right: 0 !important;
+/* 4단 그리드 전체를 차지하여 중앙 정렬 효과 */
+        grid-column: 1 / span 12 !important;
+        
+        /* 만약 양옆에 아주 약간의 그리드 여백을 남기고 싶다면 */
+        grid-column: 1 / span 4;
+        padding: 0 1rem; 
+        
+        width: 100%;
+        margin: 0 auto;
     }
 
     /* 2. 개별 아이템: 컨테이너의 100% 너비 확보 */
@@ -535,6 +513,7 @@
         grid-column: 1 / -1 !important;
         width: 100% !important;
         max-width: 100% !important;
+        margin-bottom: var(--s-3);
         margin-left: 0 !important;
         margin-right: 0 !important;
     }
@@ -549,6 +528,7 @@
     .blog-post-title {
         width: 100% !important;
         display: block !important;
+        font-size: 1.2rem;
         white-space: normal !important;
         /* 글자가 길면 아래로 떨어지게 */
     }
@@ -558,51 +538,50 @@
         grid-column: 1 / span 4 !important;
     }
 
-    .blog-title {
-        font-size: 1.8rem;
-        padding: 0 var(--s-5);
-    }
-
     .blog-meta {
         padding: var(--s-3) var(--s-5);
     }
 
-    /* 1. 부모 Article: 모바일 전용 4단 그리드 시스템 선언 */
-    .blog-detail-page .layout-container {
+    .layout-container {
         display: grid !important;
-        /* 핵심: 12단이 아니라 4단 기둥으로 강제 재설정 */
+
+        /* [수정] grid-column이 아니라 template-columns를 4단으로 재설정해야 합니다. */
         grid-template-columns: repeat(4, 1fr) !important;
-        /* 기둥 사이 간격(Gutter)은 시스템 설정 유지 */
-        gap: var(--grid-gutter, 20px) !important;
+
+        /* 기둥 사이 간격은 모바일에 맞게 시스템 변수나 적절한 수치(예: 20px)로 조정 */
+        column-gap: var(--gutter, 20px) !important;
+
+        /* 양옆 여백(Side Margin) 설정 확인 */
+        padding: 0 var(--m-side) !important;
+
         width: 100% !important;
         margin-top: var(--s-4) !important;
+        margin-bottom: var(--s-4) !important;
     }
 
     /* 2. 헤더 및 본문: 4단 기둥의 1번부터 4번까지를 꽉 채움 */
-    .blog-detail-body,
-    .blog-detail-header {
+    .detail-body {
         /* 1번 기둥 시작 ~ 4번 기둥 끝까지 점유 */
         grid-column: 1 / span 4 !important;
         width: 100% !important;
         margin: 0 !important;
     }
 
+    .detail-header {
+        grid-column: 1 / span 4 !important;
+        width: 100% !important;
+        margin-bottom: var(--s-1);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     /* 3. 텍스트 요소: 기둥 안에 가두되, 가독성 여백(Padding)만 추가 */
     .blog-p,
     .blog-title {
-        /* 부모인 .blog-detail-body가 block이 아니어도 꽉 차게 */
         width: 100% !important;
         max-width: 100% !important;
-        /* 기둥 밖 마진이 아니라 기둥 안쪽의 디자인적 여백 */
         box-sizing: border-box;
-    }
-
-    /* 4. 메타 바 및 구분선: 4단 기둥 시스템에 맞춰 정렬 */
-    .blog-meta-bar {
-        grid-column: 1 / span 4 !important;
-        /* 선의 시작과 끝을 텍스트 여백과 일치시킴 */
-        margin: 0 var(--s-5) !important;
-        width: calc(100% - var(--s-10)) !important;
     }
 
     /* 5. 이미지: 기둥 4개를 빈틈없이 꽉 채움 (No Padding) */
@@ -611,4 +590,17 @@
         width: 100% !important;
         margin: var(--s-6) 0 !important;
     }
+
+    /* 페이지네이션 */
+    .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+        gap: var(--s-3);
+        margin-top: var(--s-2);
+    }
+
+    .meta-info {
+        display: block;
+    }
+
 }

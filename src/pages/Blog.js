@@ -14,14 +14,13 @@ const Blog = () => {
   const totalPages = Math.ceil(blogData.length / postsPerPage);
 
   return (
-    /* 1. style={{...}} 속성을 모두 제거하고 클래스명만 남깁니다 */
     <main className="layout-container blog-page-wrapper">
-      
       <div className="blog-top-spacer"></div>
 
       <div className="blog-list-container">
-        {currentPosts.map((post) => (
-          <article key={post.id} className="blog-post-item">
+        {currentPosts.map((post, idx) => (
+          /* post.id가 중복될 경우를 대비해 idx를 조합하여 고유성을 보장합니다 */
+          <article key={`post-${post.id}-${idx}`} className="blog-post-item">
             <Link 
               to={`/blog/${post.id}`} 
               className="blog-link-group"
@@ -41,7 +40,8 @@ const Blog = () => {
           <div className="pagination-wrapper">
             {[...Array(totalPages)].map((_, i) => (
               <button
-                key={i}
+                /* 페이지네이션 버튼 키를 더 명확하게 지정합니다 */
+                key={`page-btn-${i + 1}`}
                 onClick={() => {
                   setCurrentPage(i + 1);
                   window.scrollTo(0, 0);

@@ -61,7 +61,6 @@ const VideoPlayer = ({ src }) => {
 };
 
 const MarkdownRenderer = ({ content }) => {
-  // 목차 연결을 위한 ID 생성 로직[cite: 1]
   const generateId = (text) => {
     if (!text) return '';
     return text.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣-]/g, '');
@@ -77,7 +76,6 @@ const MarkdownRenderer = ({ content }) => {
       .join('').trim();
   };
 
-  // 캐러셀 드래그 핸들러
   const handleMouseDown = (e) => {
     const container = e.currentTarget;
     container.dataset.isDown = "true";
@@ -100,7 +98,6 @@ const MarkdownRenderer = ({ content }) => {
       <ReactMarkdown
         rehypePlugins={[rehypeRaw]}
         components={{
-          // 목차 이동을 위한 헤더 id 부여[cite: 1]
           h2: ({node, children, ...props}) => {
             const titleText = getTextFromChildren(children);
             const headerId = generateId(titleText);
@@ -114,7 +111,6 @@ const MarkdownRenderer = ({ content }) => {
             </summary>
           ),
           
-          // 이미지 캡션/출처 스타일[cite: 1]
           em: ({ node, children, ...props }) => (
             <span className="blog-figcaption" {...props}>{children}</span>
           ),
@@ -125,23 +121,23 @@ const MarkdownRenderer = ({ content }) => {
               child.type === 'img' || (child.props && (child.props.src || child.props.node?.tagName === 'img'))
             );
 
-            // 슬라이더 규칙 (이미지 2장 + 'vs')[cite: 1]
+            // 1. 슬라이더 규칙
             if (images.length === 2 && childrenArray.some(c => typeof c === 'string' && c.trim().toLowerCase() === 'vs')) {
               const src1 = images[0].props.src || images[0].props.node?.properties?.src;
               const src2 = images[1].props.src || images[1].props.node?.properties?.src;
               return <ComparisonSlider before={src1} after={src2} />;
             }
 
-            // 6장 그리드 규칙[cite: 1]
+            // 2. 6장 그리드 (Key 수정)
             if (images.length === 6) {
               return (
                 <div className="grid-archive-6">
-                  {images.map((img, idx) => <div key={idx} className="grid-item">{img}</div>)}
+                  {images.map((img, idx) => <div key={`grid6-${idx}`} className="grid-item">{img}</div>)}
                 </div>
               );
             }
 
-            // 캐러셀 규칙 (이미지 3장 이상)[cite: 1]
+            // 3. 캐러셀 (Key 수정)
             if (images.length >= 3) {
               return (
                 <div className="carousel-container">
@@ -149,13 +145,13 @@ const MarkdownRenderer = ({ content }) => {
                     onMouseDown={handleMouseDown} onMouseLeave={handleMouseLeave}
                     onMouseUp={handleMouseUp} onMouseMove={handleMouseMove}
                   >
-                    {images.map((img, idx) => <div key={idx} className="carousel-item">{img}</div>)}
+                    {images.map((img, idx) => <div key={`carousel-${idx}`} className="carousel-item">{img}</div>)}
                   </div>
                 </div>
               );
             }
 
-            // 비디오 파일 감지 (.mp4)[cite: 1]
+            // 4. 비디오 파일 감지
             const videoImage = images.find(img => {
               const src = img.props.src || img.props.node?.properties?.src;
               return src?.toLowerCase().endsWith('.mp4');
@@ -165,13 +161,11 @@ const MarkdownRenderer = ({ content }) => {
               return <VideoPlayer src={videoSrc} />;
             }
 
-            // 혼합 그리드 (이미지 1장 + 설명)[cite: 1]
+            // 5. 혼합 그리드
             if (images.length === 1 && childrenArray.length > 1) {
-              // 캡션(em)이 포함되어 있다면 그리드 레이아웃을 무시하고 일반 렌더링[cite: 1]
               const hasCaption = childrenArray.some(child => 
                 child.type === 'em' || (child.props && (child.props.node?.tagName === 'em'))
               );
-
               if (!hasCaption) {
                 const isImageFirst = childrenArray[0] === images[0];
                 return (
@@ -182,11 +176,11 @@ const MarkdownRenderer = ({ content }) => {
               }
             }
 
-            // 2단 그리드 (이미지만 2장)[cite: 1]
+            // 6. 2단 그리드 (Key 수정)
             if (images.length === 2) {
               return (
                 <div className="grid-2-column">
-                  {images.map((img, idx) => <div key={idx}>{img}</div>)}
+                  {images.map((img, idx) => <div key={`grid2-${idx}`}>{img}</div>)}
                 </div>
               );
             }
@@ -194,7 +188,10 @@ const MarkdownRenderer = ({ content }) => {
             return <p className="body-text" {...props}>{children}</p>;
           },
           
-img: ({node, ...props}) => <img className="content-image" alt={props.alt || ""} {...props} loading="lazy" />        }}
+          img: ({node, ...props}) => (
+            <img className="content-image" alt={props.alt || ""} {...props} loading="lazy" />
+          )
+        }}
       >
         {content}
       </ReactMarkdown>

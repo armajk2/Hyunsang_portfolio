@@ -26,13 +26,14 @@ const Footer = () => {
   })).filter(group => group.items.length > 0);
 
   return (
-    <footer className="layout-container footer-main">
+    <footer className="layout-container">
       
       {/* 1. 좌측: 프로필 및 소셜 */}
       <div className="footer-info">
         <h3 className="footer-name">Hyunsang Jeong</h3>
         <p className="caption footer-role">
-          Visual Designer & Front-end Developer
+          Designer based in Seoul, Korea<br />
+          Branding, UX/UI, Graphic, and Web Design
         </p>
         
         <div className="footer-social-group">
@@ -74,7 +75,7 @@ const Footer = () => {
       {/* 4. 하단 카피라이트 */}
       <div className="footer-bottom">
         <p className="caption copyright">
-          © 2026 Hyunsang Jeong. Built with React. All rights reserved.
+          © 2026 Hyunsang Jeong. All rights reserved.
         </p>
       </div>
     </footer>
