@@ -56,7 +56,18 @@
     /* Motion & Interaction */
     --t-smooth: 0.5s cubic-bezier(0.2, 1, 0.3, 1);
     --t-fast: 0.2s ease;
+
+    /* Image System Variables */
+    --img-ratio: 16 / 9;      /* 기본 비율 */
+    --img-scale: 1.05;        /* 호버 시 확대 비율 */
+    --img-gap: var(--s-3);    /* 썸네일-텍스트 간격 (16px) */
 }
+
+/* 1. 비율 제어 유틸리티 클래스 */
+.ratio-16-9 { --img-ratio: 16 / 9; }
+.ratio-4-3  { --img-ratio: 4 / 3; }
+.ratio-1-1  { --img-ratio: 1 / 1; }
+.ratio-3-4  { --img-ratio: 3 / 4; }
 
 /* 1. 숫자 전용: Bebas Neue (TTF) */
 /* src/styles/global.css */

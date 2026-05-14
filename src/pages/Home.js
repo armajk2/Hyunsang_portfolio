@@ -6,30 +6,30 @@ const Main = () => {
         <main className="main-editorial">
             {/* --- 01. Hero Cover --- */}
             <header className="hero-cover">
-                <div className="hero-title-group">
-                    {/* 이름을 브라우저 너비에 따라 유동적으로 키움 */}
-                    <h1 className="hero-name">HYUNSANG</h1>
+                {/* 상단: 이름 */}
+                <h1 className="hero-name">HYUNSANG</h1>
+
+                {/* 하단: 메타 정보와 슬로건 그룹 */}
+                <div className="hero-bottom-group">
                     <div className="hero-meta">
-                        <div className="meta-left">
-                            <span className="issue-label">ISSUE NO.</span>
-                            <span className="issue-value">2026</span>
+                        <div className="meta-item">
+                            <span className="discipline-tag">ISSUED NO.</span>
+                            <span className="discipline-tag num-font">2026</span>
                         </div>
-                        <div className="meta-right">
+                        <div className="meta-item">
                             <span className="discipline-tag">VISUAL COMMUNICATION DESIGN</span>
                         </div>
                     </div>
-                </div>
 
-                <div className="hero-footer-group">
-                    <p className="hero-slogan">
-                        Designing
-                        <strong>Systems</strong>,<br/>
-                        Not Just Interfaces.
-                    </p>
+                    <div className="hero-footer-group">
+                        <p className="hero-slogan">
+                            Designing
+                            <strong>Systems</strong>,<br/>
+                            Not Just Interfaces.
+                        </p>
+                    </div>
                 </div>
             </header>
-
-
         </main>
     );
 };
