@@ -44,9 +44,9 @@
     /* Typography Scale */
     --fs-h1: 3.5rem;
     /* 상세 페이지 대제목 */
-    --fs-h2: 1.125rem;
+    --fs-h2: 1.4rem;
     /* 그리드 제목 */
-    --fs-body: 1.2rem;
+    --fs-body: 1.4rem;
     /* 일반 본문 */
     --fs-caption: 1rem;
     /* 기간, 카테고리, 푸터 */
@@ -389,7 +389,7 @@ img {
     margin-bottom: var(--s-2);
     position: relative;
     overflow: hidden;
-    border-radius: var(--fs-h2);
+    border-radius: 0.5rem;
     border: 1px solid var(--clr-line);
 }
 

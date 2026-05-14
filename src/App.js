@@ -1,5 +1,5 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import './styles/global.css';
 import './styles/markdown.css';
 
@@ -19,18 +19,31 @@ import BlogDetail from './pages/BlogDetail';
 import About from './pages/About';
 import Home from './pages/Home';
 
+/* --- 00. Scroll To Top 기능 컴포넌트 --- */
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    // 페이지 경로(pathname)가 바뀔 때마다 스크롤을 맨 위(0, 0)로 보냅니다.
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null; // 화면에 아무것도 렌더링하지 않습니다.
+};
+
 function App() {
   return (
-    /* 1. 최상단을 LanguageProvider로 감싸 모든 컴포넌트가 다국어 기능을 쓰게 합니다. */
     <LanguageProvider>
       <div className="portfolio">
-        {/* 2. 공통 UI: 헤더, 그리드 가이드 */}
+        {/* 모든 페이지 전환 시 스크롤을 초기화하기 위해 최상단에 배치합니다. */}
+        <ScrollToTop />
+
+        {/* 공통 UI: 헤더, 그리드 가이드 */}
         <Header />
         <GridVisualizer />
 
-        {/* 3. 메인 콘텐츠: 라우터 중복을 막기 위해 여기서 <Router> 태그는 쓰지 않습니다. */}
+        {/* 메인 콘텐츠 */}
         <Routes>
-          {/* 메인 리스트 페이지 */}
           <Route path="/" element={<Home />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/about" element={<About />} />
@@ -39,10 +52,9 @@ function App() {
           {/* 상세 페이지 (마크다운 기반) */}
           <Route path="/work/:id" element={<WorkDetail />} />
           <Route path="/blog/:id" element={<BlogDetail />} />
-
         </Routes>
 
-        {/* 4. 공통 UI: 푸터 (Contact 정보) */}
+        {/* 공통 UI: 푸터 */}
         <Footer />
       </div>
     </LanguageProvider>

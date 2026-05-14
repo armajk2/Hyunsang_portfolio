@@ -9,7 +9,7 @@
     margin: 0 auto;
     padding: 0 var(--m-side);
     gap: var(--s-6);
-    margin-bottom: var(--s-6);
+    margin-bottom: var(--s-8);
     grid-template-columns: repeat(12, 1fr);
 
 }
@@ -45,7 +45,7 @@
 }
 
 .about-caption {
-    font-size: var(--clr-text-main);
+    font-size: var(--fs-h1);
     font-weight: 700;
     letter-spacing: 0.05em;
     color: var(--clr-text-main);

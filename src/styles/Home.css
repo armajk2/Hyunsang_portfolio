@@ -54,7 +54,6 @@
     color: white;
     padding: var(--s-1) var(--s-4);
     font-size: var(--fs-caption);
-    font-weight: 600;
     letter-spacing: 0.05em;
     display: inline-block;
 }

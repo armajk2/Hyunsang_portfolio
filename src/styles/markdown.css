@@ -28,7 +28,7 @@
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     column-gap: var(--gutter);
-    margin-bottom: var(--s-6);
+    margin-bottom: var(--s-8);
     width: 100%;
 }
 
@@ -37,7 +37,6 @@
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     column-gap: var(--gutter);
-    margin-bottom: var(--s-6);
     width: 100%;
     background-color: var(--green-900); /* 가장 깊은 (Deep) */
     padding-top: var(--s-6);
@@ -179,37 +178,6 @@
     border-left: 1px solid var(--clr-line);
 }
 
-.toc-title {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    margin-bottom: var(--s-5);
-    color: var(--clr-text-main);
-}
-
-.toc-list {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-4);
-}
-
-.toc-link {
-    font-size: 11px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    color: var(--clr-text-caption);
-    opacity: 0.4;
-    display: block;
-}
-
-.toc-link.active {
-    color: var(--clr-text-main);
-    opacity: 1;
-    font-weight: 700;
-    transform: translateX(4px);
-}
 
 .toc-number {
     margin-right: 8px;
@@ -296,15 +264,15 @@
 }
 
 .toc-link {
-    font-size: 12px;
+    font-size: var(--fs-caption);
     text-decoration: none;
     transition: all 0.3s ease;
     color: var(--clr-text-caption);
     opacity: 0.5;
 }
 .toc-link.active {
-    color: var(--clr-text-main);
-    font-size: 13px;
+    color: var(--green-900);
+    font-size: var(--fs-caption);
     opacity: 1;
     font-weight: 700;
 }
@@ -366,6 +334,12 @@
     word-break: keep-all;
     margin: var(--s-4) 0;
 }
+
+
+.markdown-content .body-text{
+    font-size: var(--fs-body);
+}
+
 
 .markdown-content .content-image {
     width: 100% !important;
