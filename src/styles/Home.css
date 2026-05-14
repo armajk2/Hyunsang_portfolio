@@ -1,0 +1,56 @@
+/* Hero 섹션: 화면 꽉 차게 */
+.hero-cover {
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--clr-border-light);
+    margin-bottom: var(--s-6);
+}
+
+.main-editorial {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-8);
+    padding: 0 var(--m-side);
+    margin: 0 auto;
+}
+
+.hero-name {
+    /* 화면 너비에 반응하는 압도적인 크기 */
+    font-size: clamp(5rem, 16vw, 10rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+}
+
+.hero-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--s-4);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.issue-value {
+    font-family: 'BebasNum', sans-serif;
+    margin-left: 8px;
+}
+
+.hero-slogan {
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-align: end;
+}
+
+
+/* 모바일 대응 */
+@media (max-width: 768px) {
+    .index-item {
+        grid-column: span 12;
+    }
+    .item-offset {
+        margin-top: 0;
+    }
+}

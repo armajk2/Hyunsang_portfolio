@@ -32,6 +32,21 @@
     width: 100%;
 }
 
+.layout-container-footer {
+    padding: 0 var(--m-side);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    margin-bottom: var(--s-6);
+    width: 100%;
+    background-color: var(--green-900); /* 가장 깊은 (Deep) */
+    padding-top: var(--s-6);
+    padding-bottom: var(--s-4);
+    margin: 0;
+}
+
+
+
 .footer-main > div,
 .footer-main .footer-content {
     /* 2번 기둥부터 시작해서 10칸을 차지 (2부터 12번 라인까지) */
@@ -222,7 +237,7 @@
 
 .blog-title {
     /* 제목이 너무 길어져도 깨지지 않게 유동적 크기 조절 */
-    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-size: clamp(1.5rem, 4.5vw, 2.5rem);
     line-height: 1.15;
     letter-spacing: -0.04em;
     word-break: keep-all;
@@ -558,6 +573,27 @@
         margin-top: var(--s-4) !important;
         margin-bottom: var(--s-4) !important;
     }
+
+    .layout-container-footer {
+        display: grid !important;
+
+        /* [수정] grid-column이 아니라 template-columns를 4단으로 재설정해야 합니다. */
+        grid-template-columns: repeat(4, 1fr) !important;
+
+        /* 기둥 사이 간격은 모바일에 맞게 시스템 변수나 적절한 수치(예: 20px)로 조정 */
+        column-gap: var(--gutter, 20px) !important;
+
+        /* 양옆 여백(Side Margin) 설정 확인 */
+        padding: 0 var(--m-side) !important;
+
+        width: 100% !important;
+        margin-top: var(--s-4) !important;
+        margin-bottom: var(--s-4) !important;
+    }
+
+
+
+
 
     /* 2. 헤더 및 본문: 4단 기둥의 1번부터 4번까지를 꽉 채움 */
     .detail-body {

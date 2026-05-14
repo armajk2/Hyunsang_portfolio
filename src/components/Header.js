@@ -9,7 +9,7 @@ const Header = () => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   const menuItems = [
-    { name: 'Works', path: '/' },
+    { name: 'Works', path: '/works' },
     { name: 'Blog', path: '/blog' },
     { name: 'About', path: '/about' }
   ];
@@ -20,12 +20,19 @@ const Header = () => {
     { code: 'ja', display: 'JA' }
   ];
 
-  const getActiveMenuName = () => {
-    if (location.pathname === '/' || location.pathname.startsWith('/work')) return 'Works';
-    if (location.pathname.startsWith('/blog')) return 'Blog';
-    if (location.pathname === '/about') return 'About';
-    return 'Menu';
-  };
+const getActiveMenuName = () => {
+  // 1. 정확히 '/' 일 때는 'Home' 혹은 빈 값을 반환하여 Works와 분리합니다.
+  if (location.pathname === '/') return 'Home'; 
+  
+  // 2. /works 로 시작하는 경로만 'Works'로 인식합니다.
+  if (location.pathname.startsWith('/works')) return 'Works';
+  
+  // 3. 나머지는 기존과 동일하게 유지합니다.
+  if (location.pathname.startsWith('/blog')) return 'Blog';
+  if (location.pathname === '/about') return 'About';
+  
+  return 'Menu';
+};
 
   // 페이지 이동 시 시트 닫기
   useEffect(() => {

@@ -17,6 +17,7 @@ import Blog from './pages/Blog';
 import WorkDetail from './pages/WorkDetail';
 import BlogDetail from './pages/BlogDetail';
 import About from './pages/About';
+import Home from './pages/Home';
 
 function App() {
   return (
@@ -30,13 +31,15 @@ function App() {
         {/* 3. 메인 콘텐츠: 라우터 중복을 막기 위해 여기서 <Router> 태그는 쓰지 않습니다. */}
         <Routes>
           {/* 메인 리스트 페이지 */}
-          <Route path="/" element={<Works />} />
+          <Route path="/" element={<Home />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/works" element={<Works />} />
 
           {/* 상세 페이지 (마크다운 기반) */}
           <Route path="/work/:id" element={<WorkDetail />} />
           <Route path="/blog/:id" element={<BlogDetail />} />
-          <Route path="/about" element={<About />} />
+
         </Routes>
 
         {/* 4. 공통 UI: 푸터 (Contact 정보) */}
