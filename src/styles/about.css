@@ -90,12 +90,12 @@
     /* 폰트 크기를 강조하여 에디토리얼 느낌 극대화 */
     font-size: clamp(1rem, 4vw, 1.5rem);
     font-weight: 300;
-    color: var(--green-10);
+    color: var(--green-900);
     text-decoration: none;
     position: relative;
     padding: var(--s-2);
     transition: color 0.3s ease;
-    background-color: var(--green-900);
+    background-color: var(--green-10);
 }
 
 /* 밑줄 애니메이션 (브라운 네비게이션과 통일감) */
@@ -113,14 +113,12 @@
 }
 
 .about-email-link:hover {
-    color: var(--green-900);
+    color: var(--green-10);
+    background-color: var(--green-900);
+    font-weight: 500;
     /* 포인트 컬러 활용 */
 }
 
-.about-email-link:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
-}
 
 /* 모바일 대응: 12그리드를 해제하고 세로로 쌓음 */
 @media (max-width: 768px) {

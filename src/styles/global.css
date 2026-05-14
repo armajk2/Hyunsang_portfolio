@@ -19,11 +19,11 @@
     --s-9: 160px;
 
     /* Semantic Colors */
---clr-bg: #f3f3f3;
+--clr-bg: #f9fcf8;
 --clr-text-main: #000000;
 --clr-text-sub: #666666;
 --clr-text-caption: #999999;
---clr-line: #e5e5e5;
+--clr-line: #4A5D54;
 --clr-overlay: rgba(146, 146, 146, 0.56);
 
 /* 현상님을 상징하는 새로운 브랜드 컬러 */
@@ -83,9 +83,8 @@
     /* 숫자 0-9만 이 폰트를 사용 */
     unicode-range: U+0030-0039;
     font-display: swap;
-size-adjust: 115%;
-
-
+    size-adjust: 115%;
+    letter-spacing: 20px;
 }
 
 /* 2. 일본어 전용: Pretendard JP Variable */
@@ -171,6 +170,13 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+.num-font {
+    /* 폰트 자체의 자간 설정 */
+    letter-spacing: 1.15em; 
+    /* 숫자의 간격을 일정하게 유지 (디자인적 정렬감) */
+    font-variant-numeric: tabular-nums; 
+}
+
 a {
     text-decoration: none;
     color: inherit;
@@ -184,6 +190,7 @@ img {
     max-width: 100%;
     display: block;
 }
+
 
 /* --- Header System --- */
 /* =============================================
@@ -321,7 +328,7 @@ img {
     font-size: var(--fs-h1);
     font-weight: 500;
     margin-bottom: var(--s-3);
-    color: #999999;
+    color: #f0f0f0;
     line-height: 1.2;
     letter-spacing: -0.03em;
 }

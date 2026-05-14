@@ -58,6 +58,24 @@
     display: inline-block;
 }
 
+
+.discipline-tag.num-font:hover {
+    font-size: 0;
+background-color: var(--green-100); /* 호버 시 배경색을 메인 그린으로 변경 */
+}
+
+.discipline-tag.num-font:hover::after {
+    content: "FROM 2020 TO 2026";
+    font-size: var(--fs-caption); /* 원래 폰트 크기로 복구 */
+    font-family: 'BebasNum', sans-serif;
+    letter-spacing: 0.05em;
+    color: white;
+}
+
+
+
+
+
 .hero-footer-group {
     display: flex;
     justify-content: flex-end;
