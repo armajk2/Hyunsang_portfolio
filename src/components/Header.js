@@ -72,8 +72,7 @@ useEffect(() => {
             <span className="burger-line"></span>
           </button>
 
-          
-<AnimatePresence>
+          <AnimatePresence>
   {isMenuOpen && (
     <motion.div 
       className="full-screen-menu"
@@ -82,6 +81,16 @@ useEffect(() => {
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
     >
+      {/* 새로운 독립 닫기 버튼 */}
+      <button 
+        className="menu-close-trigger" 
+        onClick={() => setIsMenuOpen(false)}
+        aria-label="Close Menu"
+      >
+        <span className="close-line"></span>
+        <span className="close-line"></span>
+      </button>
+
       <div className="menu-content">
         <ul className="menu-list">
           {menuItems.map((item) => (

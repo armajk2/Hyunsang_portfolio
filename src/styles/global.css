@@ -868,7 +868,6 @@ img {
   border: none;
   cursor: pointer;
   padding: 0;
-  z-index: 10001 !important; /* 메뉴판(9000~10000)보다 무조건 높게 */
 }
 
 .header-top-bar {
@@ -1002,6 +1001,44 @@ img {
 .lang-icon-btn:hover {
     color: var(--clr-text-main, #000);
 }
+
+.menu-close-trigger {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border: none;
+    cursor: pointer;
+    background: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    top: var(--h-header);
+    z-index: 9999; /* 메뉴 콘텐츠보다 상단 */
+}
+
+.close-line {
+    position: absolute;
+    width: 28px; /* 햄버거 버튼과 유사한 너비 */
+    height: 2px;
+    background-color: var(--clr-text-main, #000);
+    transition: transform 0.3s var(--t-smooth);
+}
+
+/* X 모양 형성 */
+.close-line:nth-child(1) {
+    transform: rotate(45deg);
+}
+
+.close-line:nth-child(2) {
+    transform: rotate(-45deg);
+}
+
+/* 호버 시 디테일 (Light 컨셉) */
+.menu-close-trigger:hover .close-line {
+    opacity: 0.5;
+}
+
 
     /* 스타일 디테일 */
     .footer-name {
