@@ -54,8 +54,7 @@ const WorkDetail = () => {
 
         {/* 본문 영역: MarkdownRenderer가 이 안에서 100%로 작동함 */}
         <div className="detail-body">
-          <MarkdownRenderer content={content} />
-        </div>
+<MarkdownRenderer content={content} projectId={work.id} />        </div>
 
       </article>
     </main>

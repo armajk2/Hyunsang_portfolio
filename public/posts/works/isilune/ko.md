@@ -1,24 +1,15 @@
-## Final Preview
-프로젝트 설명입니다.
+## 01. Brand Vision & Identity
+Isilune은 우주 에너지와 바이오 테크놀로지를 결합한 미래형 인프라 브랜드입니다. 
+가장 먼저 브랜드의 압도적인 인상을 전달하는 메인 비주얼입니다.
 
-![Main Film 01](/assets/works/haruyo/placeholder_16_9.webp)
-![Main Film 02](/assets/works/haruyo/placeholder_16_9.webp)
-*이 두 이미지는 자동으로 2단 그리드가 됩니다.*
-
-## Web & Interaction Design
-다음 섹션 설명입니다.
-
-![Web 01](/assets/works/haruyo/placeholder_16_9.webp)
-
-다음 섹션 설명입니다.
-
-![Main Film 01](/assets/works/haruyo/placeholder_16_9.webp)
-![Main Film 02](/assets/works/haruyo/placeholder_16_9.webp)
-![Main Film 01](/assets/works/haruyo/placeholder_16_9.webp)
+![Isilune Hero](07)
 
 
-![Main Film 01](/assets/works/haruyo/placeholder_16_9.webp)
-#안녕하세요
-
-## 안녕하세요
-#안녕하세요
+## 04. Technical Specification
+<details>
+  <summary>Project Details</summary>
+  
+  - **Category:** Space Infrastructure & Bio-tech Branding
+  - **Focus:** Corporate Identity, UI/UX Design, Web Presence
+  - **Keywords:** Future, Energy, Systematic, Clear
+</details>

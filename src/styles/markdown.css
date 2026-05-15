@@ -333,7 +333,7 @@
     /* 개별 마진 제거 (부모 그리드에 의존) */
     margin-right: 0 !important;
     word-break: keep-all;
-    margin: var(--s-4) 0;
+    margin: var(--s-2) 0;
 }
 
 .body-text {

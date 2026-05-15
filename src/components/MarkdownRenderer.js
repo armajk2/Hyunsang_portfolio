@@ -1,81 +1,42 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import '../styles/markdown.css';
 
-// Before/After 비교 슬라이더 컴포넌트
-const ComparisonSlider = ({ before, after }) => {
-  const [sliderPos, setSliderPos] = useState(50);
-  const [isDragging, setIsDragging] = useState(false);
-  const containerRef = useRef(null);
-
-  const handleMove = (e) => {
-    if (!isDragging || !containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.pageX || (e.touches && e.touches[0].pageX);
-    const relativeX = x - rect.left;
-    const newPos = (relativeX / rect.width) * 100;
-    setSliderPos(Math.max(0, Math.min(100, newPos)));
-  };
-
-  return (
-    <div 
-      ref={containerRef}
-      className={`comparison-slider ${isDragging ? 'is-dragging' : ''}`}
-      onMouseDown={() => setIsDragging(true)}
-      onMouseUp={() => setIsDragging(false)}
-      onMouseLeave={() => setIsDragging(false)}
-      onMouseMove={handleMove}
-      onTouchStart={() => setIsDragging(true)}
-      onTouchEnd={() => setIsDragging(false)}
-      onTouchMove={(e) => handleMove(e)}
-    >
-      <img src={after} className="slider-image after" alt="after" />
-      <div className="slider-overlay" style={{ width: `${sliderPos}%` }}>
-        <img src={before} className="slider-image before" alt="before" />
-      </div>
-      <div className="slider-handle" style={{ left: `${sliderPos}%` }}>
-        <span>↔</span>
-      </div>
-    </div>
-  );
-};
-
-// 자동재생 비디오 컴포넌트
+// 1. 자동재생 비디오 컴포넌트
 const VideoPlayer = ({ src }) => {
   const videoRef = useRef(null);
-  const togglePlay = () => {
-    if (videoRef.current.paused) videoRef.current.play();
-    else videoRef.current.pause();
-  };
   return (
     <div className="video-container">
-      <video 
-        ref={videoRef} 
-        src={src} 
-        autoPlay loop muted playsInline 
-        onClick={togglePlay}
-      />
+      <video ref={videoRef} src={src} autoPlay loop muted playsInline />
     </div>
   );
 };
 
-const MarkdownRenderer = ({ content }) => {
-  const generateId = (text) => {
-    if (!text) return '';
-    return text.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣-]/g, '');
+const MarkdownRenderer = ({ content, projectId }) => {
+  // [System Logic] 넘버링 시스템 경로 변환
+const transformSrc = (src) => {
+    if (!src) return '';
+    // 이미 전체 경로(http나 /assets로 시작)가 적혀있으면 그대로 반환
+    if (src.startsWith('http') || src.startsWith('/assets')) return src;
+    
+    const hasExtension = /\.(jpg|jpeg|png|gif|webp|mp4)$/i.test(src);
+    const fileName = hasExtension ? src : `${src}.webp`;
+    
+    // [현상님의 새로운 규칙 적용]
+    // 마크다운은 /posts/works/에 있지만, 이미지는 /assets/works/에서 가져옴
+    return `/assets/works/${projectId}/${fileName}`;
   };
+
+  const generateId = (text) => text?.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣-]/g, '') || '';
 
   const getTextFromChildren = (children) => {
     return React.Children.toArray(children)
-      .map((child) => {
-        if (typeof child === 'string') return child;
-        if (child?.props?.children) return getTextFromChildren(child.props.children);
-        return '';
-      })
+      .map(child => typeof child === 'string' ? child : (child?.props?.children ? getTextFromChildren(child.props.children) : ''))
       .join('').trim();
   };
 
+  // Carousel Drag Logic
   const handleMouseDown = (e) => {
     const container = e.currentTarget;
     container.dataset.isDown = "true";
@@ -98,22 +59,16 @@ const MarkdownRenderer = ({ content }) => {
       <ReactMarkdown
         rehypePlugins={[rehypeRaw]}
         components={{
-          h2: ({node, children, ...props}) => {
-            const titleText = getTextFromChildren(children);
-            const headerId = generateId(titleText);
-            return <h2 id={headerId} className="section-title" {...props}>{children}</h2>;
-          },
-
-          details: ({ children }) => <details className="info-toggle">{children}</details>,
-          summary: ({ children }) => (
-            <summary className="toggle-trigger">
-              {children} <span className="toggle-icon">[OPEN]</span>
-            </summary>
+          h2: ({node, children, ...props}) => (
+            <h2 id={generateId(getTextFromChildren(children))} className="section-title" {...props}>{children}</h2>
           ),
           
-          em: ({ node, children, ...props }) => (
-            <span className="blog-figcaption" {...props}>{children}</span>
+          details: ({ children }) => <details className="info-toggle">{children}</details>,
+          summary: ({ children }) => (
+            <summary className="toggle-trigger">{children} <span className="toggle-icon">[OPEN]</span></summary>
           ),
+
+          em: ({ children, ...props }) => <span className="blog-figcaption" {...props}>{children}</span>,
 
           p: ({ node, children, ...props }) => {
             const childrenArray = React.Children.toArray(children);
@@ -121,23 +76,20 @@ const MarkdownRenderer = ({ content }) => {
               child.type === 'img' || (child.props && (child.props.src || child.props.node?.tagName === 'img'))
             );
 
-            // 1. 슬라이더 규칙
-            if (images.length === 2 && childrenArray.some(c => typeof c === 'string' && c.trim().toLowerCase() === 'vs')) {
-              const src1 = images[0].props.src || images[0].props.node?.properties?.src;
-              const src2 = images[1].props.src || images[1].props.node?.properties?.src;
-              return <ComparisonSlider before={src1} after={src2} />;
-            }
-
-            // 2. 6장 그리드 (Key 수정)
+            // 1. 6장 그리드
             if (images.length === 6) {
               return (
                 <div className="grid-archive-6">
-                  {images.map((img, idx) => <div key={`grid6-${idx}`} className="grid-item">{img}</div>)}
+                  {images.map((img, idx) => (
+                    <div key={`grid6-${idx}`} className="grid-item">
+                      <img src={transformSrc(img.props.src)} alt={img.props.alt} className="content-image" />
+                    </div>
+                  ))}
                 </div>
               );
             }
 
-            // 3. 캐러셀 (Key 수정)
+            // 2. 캐러셀 (3장 이상)
             if (images.length >= 3) {
               return (
                 <div className="carousel-container">
@@ -145,42 +97,37 @@ const MarkdownRenderer = ({ content }) => {
                     onMouseDown={handleMouseDown} onMouseLeave={handleMouseLeave}
                     onMouseUp={handleMouseUp} onMouseMove={handleMouseMove}
                   >
-                    {images.map((img, idx) => <div key={`carousel-${idx}`} className="carousel-item">{img}</div>)}
+                    {images.map((img, idx) => (
+                      <div key={`carousel-${idx}`} className="carousel-item">
+                        <img src={transformSrc(img.props.src)} alt={img.props.alt} className="content-image" />
+                      </div>
+                    ))}
                   </div>
                 </div>
               );
             }
 
-            // 4. 비디오 파일 감지
-            const videoImage = images.find(img => {
-              const src = img.props.src || img.props.node?.properties?.src;
-              return src?.toLowerCase().endsWith('.mp4');
-            });
-            if (videoImage) {
-              const videoSrc = videoImage.props.src || videoImage.props.node?.properties?.src;
-              return <VideoPlayer src={videoSrc} />;
-            }
+            // 3. 비디오 플레이어 (.mp4)
+            const videoImage = images.find(img => transformSrc(img.props.src)?.toLowerCase().endsWith('.mp4'));
+            if (videoImage) return <VideoPlayer src={transformSrc(videoImage.props.src)} />;
 
-            // 5. 혼합 그리드
+            // 4. 혼합 그리드 (이미지 1장 + 텍스트)
             if (images.length === 1 && childrenArray.length > 1) {
-              const hasCaption = childrenArray.some(child => 
-                child.type === 'em' || (child.props && (child.props.node?.tagName === 'em'))
-              );
+              const hasCaption = childrenArray.some(child => child.type === 'em' || child.props?.node?.tagName === 'em');
               if (!hasCaption) {
-                const isImageFirst = childrenArray[0] === images[0];
-                return (
-                  <div className={`mixed-grid ${isImageFirst ? 'img-first' : 'txt-first'}`}>
-                    {children}
-                  </div>
-                );
+                return <div className={`mixed-grid ${childrenArray[0] === images[0] ? 'img-first' : 'txt-first'}`}>{children}</div>;
               }
             }
 
-            // 6. 2단 그리드 (Key 수정)
+            // 5. 2단 그리드
             if (images.length === 2) {
               return (
                 <div className="grid-2-column">
-                  {images.map((img, idx) => <div key={`grid2-${idx}`}>{img}</div>)}
+                  {images.map((img, idx) => (
+                    <div key={`grid2-${idx}`}>
+                      <img src={transformSrc(img.props.src)} alt={img.props.alt} className="content-image" />
+                    </div>
+                  ))}
                 </div>
               );
             }
@@ -189,7 +136,7 @@ const MarkdownRenderer = ({ content }) => {
           },
           
           img: ({node, ...props}) => (
-            <img className="content-image" alt={props.alt || ""} {...props} loading="lazy" />
+            <img className="content-image" src={transformSrc(props.src)} alt={props.alt || ""} loading="lazy" />
           )
         }}
       >
