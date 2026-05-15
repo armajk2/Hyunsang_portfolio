@@ -28,7 +28,7 @@
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     column-gap: var(--gutter);
-    margin-bottom: var(--s-8);
+    margin-bottom: var(--s-6);
     width: 100%;
 }
 

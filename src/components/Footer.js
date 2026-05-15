@@ -18,7 +18,7 @@ const Footer = () => {
         }, {
             name: 'Insta',
             icon: InstaIcon,
-            url: 'https://instagram.com/...'
+            url: 'https://www.instagram.com/hyunsang_jeong?igsh=ZHV0OXo4OHlnZGhv&utm_source=qr'
         }, {
             name: 'Behance',
             icon: BehanceIcon,

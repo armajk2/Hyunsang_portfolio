@@ -2,7 +2,7 @@
 :root {
     /* Spacing System (8-point scale) */
     --m-side: 200px;
-    --h-header: 100px;
+    --h-header: 180px;
     --h-footer: 500px;
     --gutter: 24px;
 
@@ -19,27 +19,30 @@
     --s-9: 160px;
 
     /* Semantic Colors */
---clr-bg: #f9fcf8;
---clr-text-main: #000000;
---clr-text-sub: #666666;
---clr-text-caption: #999999;
---clr-line: #4A5D54;
---clr-overlay: rgba(146, 146, 146, 0.56);
+    --clr-bg: #f9fcf8;
+    --clr-text-main: #000000;
+    --clr-text-sub: #666666;
+    --clr-text-caption: #999999;
+    --clr-line: #4A5D54;
+    --clr-overlay: rgba(146, 146, 146, 0.56);
 
-/* 현상님을 상징하는 새로운 브랜드 컬러 */
-/* 1. Accent: 짙은 초록 (Deep Forest Green) - 신뢰감과 무게감 */
---green-10: #E8EFE9; /* 아주 연한 (Light) */
-    --green-50: #4A5D54; /* 중간 (Muted) */
-    --green-100: #1A3C34; /* 메인 (Core) */
-    --green-900: #0D1F1A; /* 가장 깊은 (Deep) */
+    /* 현상님을 상징하는 새로운 브랜드 컬러 */
+    /* 1. Accent: 짙은 초록 (Deep Forest Green) - 신뢰감과 무게감 */
+    --green-10: #E8EFE9;
+    /* 아주 연한 (Light) */
+    --green-50: #4A5D54;
+    /* 중간 (Muted) */
+    --green-100: #1A3C34;
+    /* 메인 (Core) */
+    --green-900: #0D1F1A;
+    /* 가장 깊은 (Deep) */
 
-/* 2. Point: 붉은색 (Vivid or Muted Red) - 시선 집중 및 역동성 */
---clr-brand-point: #D32F2F; 
+    /* 2. Point: 붉은색 (Vivid or Muted Red) - 시선 집중 및 역동성 */
+    --clr-brand-point: #D32F2F;
 
-/* 활용 가이드 변수 추가 */
---clr-text-brand: var(--clr-brand-accent); /* 주요 브랜드 텍스트에 활용 */
-
-
+    /* 활용 가이드 변수 추가 */
+    --clr-text-brand: var(--clr-brand-accent);
+    /* 주요 브랜드 텍스트에 활용 */
 
     /* Typography Scale */
     --fs-h1: 3.5rem;
@@ -58,16 +61,37 @@
     --t-fast: 0.2s ease;
 
     /* Image System Variables */
-    --img-ratio: 16 / 9;      /* 기본 비율 */
-    --img-scale: 1.05;        /* 호버 시 확대 비율 */
-    --img-gap: var(--s-3);    /* 썸네일-텍스트 간격 (16px) */
+    --img-ratio: 16 / 9;
+    /* 기본 비율 */
+    --img-scale: 1.05;
+    /* 호버 시 확대 비율 */
+    --img-gap: var(--s-3);
+    /* 썸네일-텍스트 간격 (16px) */
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* 화면 전체 높이를 최소 높이로 설정 */
+}
+
+footer {
+    flex-shrink: 0;
+    /* 푸터가 압축되지 않도록 설정 */
 }
 
 /* 1. 비율 제어 유틸리티 클래스 */
-.ratio-16-9 { --img-ratio: 16 / 9; }
-.ratio-4-3  { --img-ratio: 4 / 3; }
-.ratio-1-1  { --img-ratio: 1 / 1; }
-.ratio-3-4  { --img-ratio: 3 / 4; }
+.ratio-16-9 {
+    --img-ratio: 16 / 9;
+}
+.ratio-4-3 {
+    --img-ratio: 4 / 3;
+}
+.ratio-1-1 {
+    --img-ratio: 1 / 1;
+}
+.ratio-3-4 {
+    --img-ratio: 3 / 4;
+}
 
 /* 1. 숫자 전용: Bebas Neue (TTF) */
 /* src/styles/global.css */
@@ -140,6 +164,8 @@ html {
     overflow-y: scroll;
     scroll-behavior: smooth;
     overflow-x: hidden;
+    background-color: var(--green-900);
+    /* 캡처본의 딥그린/블랙 톤 */
 }
 
 /* global.css */
@@ -172,9 +198,9 @@ body {
 
 .num-font {
     /* 폰트 자체의 자간 설정 */
-    letter-spacing: 1.15em; 
+    letter-spacing: 1.15em;
     /* 숫자의 간격을 일정하게 유지 (디자인적 정렬감) */
-    font-variant-numeric: tabular-nums; 
+    font-variant-numeric: tabular-nums;
 }
 
 a {
@@ -191,7 +217,6 @@ img {
     display: block;
 }
 
-
 /* --- Header System --- */
 /* =============================================
    Header System - Main
@@ -205,9 +230,7 @@ img {
     height: var(--h-header);
     display: grid;
     align-items: center;
-    border-bottom: 1px solid var(--clr-line);
     margin-bottom: var(--s-3);
-
 }
 
 .header-logo-container {
@@ -225,8 +248,6 @@ img {
     text-decoration: none;
     white-space: nowrap;
 }
-
-
 
 .header-nav-container {
     grid-column: span 6;
@@ -262,16 +283,18 @@ img {
 
 .header-lang-list li button {
     /* 1. 폰트 크기 및 서체 설정 */
-    font-size: 1rem;       /* 24px보다 작게 조정하여 'Light'한 느낌 부여 */
+    font-size: 1rem;
+    /* 24px보다 작게 조정하여 'Light'한 느낌 부여 */
     letter-spacing: 0.05em;
-    
+
     /* 2. 컬러 및 투명도 (Reset 무드) */
     background: none;
     border: none;
     padding: 0;
     cursor: pointer;
-    color: var(--clr-text-caption); /* 기본은 흐리게 */
-    
+    color: var(--clr-text-caption);
+    /* 기본은 흐리게 */
+
     transition: var(--t-fast);
 }
 
@@ -338,9 +361,6 @@ img {
     color: var(--clr-text-sub);
 }
 
-
-
-
 .footer-cat-title {
     font-weight: 700;
     margin-bottom: var(--s-3);
@@ -373,8 +393,6 @@ img {
     border-top: 1px solid #f5f5f5;
     color: var(--clr-text-caption);
 }
-
-
 
 /* 기본적으로 모바일/PC 요소 숨김 처리 */
 .mobile-only {
@@ -518,7 +536,8 @@ img {
 }
 
 .braun-nav-link.active {
-    color: var(--green-900) !important; /* 가끔 링크 기본색에 묻히면 !important를 살짝.. */
+    color: var(--green-900) !important;
+    /* 가끔 링크 기본색에 묻히면 !important를 살짝.. */
     font-weight: 500;
 }
 
@@ -527,7 +546,6 @@ img {
     background-image: linear-gradient(#045f2a, #011d0c);
     transition: background-size 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 
 .footer-social-group {
     display: flex;
@@ -539,7 +557,6 @@ img {
     width: 4rem;
     height: 4rem;
     object-fit: contain;
-    filter: grayscale(100%);
     opacity: 0.2;
     transition: all var(--t-fast);
 }
@@ -559,10 +576,8 @@ img {
 .social-icon-link:hover img {
     filter: grayscale(0%) !important;
     opacity: 1 !important;
-        transform: translateY(-2px) scale(1.15);
+    transform: translateY(-2px) scale(1.15);
 }
-
-
 
 /* --- 9. Scroll System --- */
 [id] {
@@ -629,6 +644,61 @@ img {
     /* 14px -> 변수 적용 */
     line-height: 1.5;
 }
+
+/* Works.css */
+.filter-nav {
+    position: sticky;
+    top: var(--h-header);
+    background: var(--clr-bg);
+    z-index: 1000;
+    /* 그리드 시스템 안에서 전체 영역을 차지하게 설정 */
+    grid-column: 1 / -1;
+    /* 내부 정렬 로직 */
+    display: flex;
+    justify-content: center;
+    /* 중앙 정렬 */
+    flex-wrap: wrap;
+    /* 화면이 아주 좁아지면 자연스럽게 줄바꿈 */
+    /* 간격 및 디자인 */
+    gap: var(--s-3);
+    padding: var(--s-2) var(--s-inner-padding);
+    margin-bottom: var(--s-4);
+}
+
+.filter-btn {
+    white-space: nowrap;
+    /* 단어가 잘리지 않게 보호 */
+    flex-shrink: 0;
+    font-size: var(--fs-body);
+    color: var(--green-50);
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-weight: 300;
+    transition: color 0.2s ease;
+    padding: var(--s-2) var(--s-4);
+    border-radius: 4px;
+    background-color: rgba(252, 252, 252, 0.8);
+    /* 맑은 화이트 배경 */
+
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    font-weight: 600;
+}
+
+.tag-container {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.separator {
+    color: #D1D1D1;
+    margin-right: 4px;
+}
+
 /* --- 11. Responsive Design --- */
 @media (max-width: 1024px) {
     :root {
@@ -681,6 +751,21 @@ img {
         font-weight: 700;
         /* 가변 서체를 활용한 강조 */
         border-bottom: 1px solid currentColor;
+    }
+
+    .filter-nav {
+        grid-column: 2 / span 10;
+        /* 태블릿에서는 조금 더 넓게 사용 */
+        gap: var(--s-2);
+        justify-content: center;
+        /* 중앙 정렬로 안정감 부여 */
+    }
+
+    .filter-btn {
+        font-size: calc(var(--fs-body) * 0.6);
+        /* 가독성을 위해 살짝 조절 */
+        padding: var(--s-1) var(--s-4);
+
     }
 
 }
@@ -754,7 +839,7 @@ img {
         display: none !important;
     }
 
-/* 1. 시스템 레이어 및 트리거 */
+    /* 1. 시스템 레이어 및 트리거 */
     .mobile-only {
         display: contents !important;
     }
@@ -764,15 +849,16 @@ img {
         position: fixed !important;
         bottom: var(--s-5) !important;
         left: 20px !important;
-        z-index: 999; /* 시트(1001)보다 낮게 설정 */
-        
+        z-index: 999;
+        /* 시트(1001)보다 낮게 설정 */
+
         background: var(--green-100);
         color: #fff;
         border: none;
         padding: 12px 30px;
         border-radius: 4px;
         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        
+
         font-family: 'BebasNum', sans-serif;
         font-size: 1.3rem;
         letter-spacing: 0.05em;
@@ -780,7 +866,7 @@ img {
     }
 
     /* 2. 배경 오버레이 (Reset 컨셉) */
-.sheet-overlay {
+    .sheet-overlay {
         display: block !important;
         position: fixed !important;
         /* inset: 0 대신 top, left, width, height로 더 명확하게 지정 */
@@ -788,12 +874,13 @@ img {
         left: 0 !important;
         width: 100vw !important;
         height: 100vh !important;
-        
+
         background-color: rgba(255, 255, 255, 0.72) !important;
-        z-index: 998 !important; /* 시트(1001)보다 낮고 버튼(999)보다 높음 */
-        
+        z-index: 998 !important;
+        /* 시트(1001)보다 낮고 버튼(999)보다 높음 */
+
         /* 클릭 이벤트 활성화 */
-        pointer-events: auto !important; 
+        pointer-events: auto !important;
         cursor: pointer;
         visibility: visible !important;
     }
@@ -805,15 +892,16 @@ img {
         left: 0 !important;
         right: 0 !important;
         z-index: 999 !important;
-        
+
         background: #ffffff !important;
         border-radius: 32px 32px 0 0 !important;
         padding: var(--s-4) !important;
         box-shadow: 0 -10px 40px rgba(12, 43, 21, 0.25) !important;
-        
+
         display: flex !important;
         flex-direction: column;
-        align-items: center; /* 전체 중앙 정렬 */
+        align-items: center;
+        /* 전체 중앙 정렬 */
     }
 
     .sheet-handle {
@@ -824,13 +912,13 @@ img {
         margin: 0 auto 32px;
     }
 
-.sheet-content {
+    .sheet-content {
         width: 100%;
         display: flex;
         flex-direction: column;
-        align-items: center; /* 전체 요소를 중앙으로 정렬 */
+        align-items: center;
+        /* 전체 요소를 중앙으로 정렬 */
     }
-
 
     /* 4. 시트 내부 섹션 공통 */
     .sheet-section {
@@ -851,7 +939,7 @@ img {
     }
 
     /* 5. 카테고리 메뉴 (3단 그리드) */
-.sheet-menu-list {
+    .sheet-menu-list {
         display: grid !important;
         grid-template-columns: repeat(3, 1fr) !important;
         width: 100%;
@@ -860,10 +948,9 @@ img {
         margin: 0 auto;
         list-style: none;
         /* 기둥 사이의 정렬을 확실히 하기 위해 추가 */
-        justify-items: center; 
+        justify-items: center;
         align-items: center;
     }
-
 
     .sheet-menu-list li {
         width: 100%;
@@ -871,8 +958,6 @@ img {
         justify-content: center;
         align-items: center;
     }
-
-
 
     .sheet-menu-list li a {
         font-size: 1.4rem;
@@ -890,8 +975,6 @@ img {
         color: var(--clr-text-main);
     }
 
-
-
     /* 6. 언어 아이콘 (확대 및 중앙 정렬) */
     .sheet-lang-icon-list {
         display: flex;
@@ -907,9 +990,9 @@ img {
         border-radius: 20%;
         border: 1px solid #F0F0F0;
         background: var(--green-10);
-        color:var(--clr-text-sub);
+        color: var(--clr-text-sub);
         font-weight: 500;
-        
+
         font-family: 'BebasNum', sans-serif;
         font-size: 1.2rem;
         display: flex;
@@ -919,8 +1002,6 @@ img {
         transition: all 0.2s ease;
     }
 
-
-
     .lang-icon-btn.is-active {
         background: var(--green-100);
         color: #FFFFFF;
@@ -929,42 +1010,66 @@ img {
         transform: scale(1.05);
     }
 
-
     .footer-role {
-    margin-bottom: var(--s-5);
-    color: var(--clr-text-sub);
-}
+        margin-bottom: var(--s-5);
+        color: var(--clr-text-sub);
+    }
 
-.footer-social-group {
-    display: flex;
-    gap: var(--s-5);
-    align-items: center;
-}
+    .footer-social-group {
+        display: flex;
+        gap: var(--s-5);
+        align-items: center;
+    }
 
-.social-icon-img {
-    width: 4rem;
-    height: 4rem;
-    object-fit: contain;
-    filter:none;
-    transition: all var(--t-fast);
-}
+    .social-icon-img {
+        width: 4rem;
+        height: 4rem;
+        object-fit: contain;
+        filter:none;
+        transition: all var(--t-fast);
+    }
 
-.social-icon-link img {
-    filter: grayscale(0%);
-    opacity: 1;
-    transition: filter 0.3s ease, opacity 0.3s ease;
-}
+    .social-icon-link img {
+        filter: grayscale(80%);
+        opacity: 1;
+        transition: filter 0.3s ease, opacity 0.3s ease;
+    }
 
+    /* 스타일 디테일 */
+    .footer-name {
+        font-size: var(--fs-h1);
+        font-weight: 500;
+        padding-top: var(--s-4);
+        border-top: 1px solid var(--green-50);
+        color: var(--green-10);
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+    }
 
-/* 스타일 디테일 */
-.footer-name {
-    font-size: var(--fs-h1);
-    font-weight: 500;
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--green-50);
-    color: var(--green-100);
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-}
+    .filter-nav {
+        /* 모바일에서는 왼쪽부터 스크롤되는 게 더 "Clear" 할 수 있습니다 */
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        /* 모바일은 줄바꿈 대신 가로 스크롤 */
+        scrollbar-width: none;
+    }
+
+    .filter-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-btn {
+        font-size: var(--fs-caption);
+        /* 모바일에서는 캡션 사이즈로 작게 */
+        padding: var(--s-1) var(--s-2);
+        flex-shrink: 0;
+        /* 글자가 눌리지 않도록 설정 */
+    }
+
+    .tag-container {
+        gap: 4px;
+        /* 태그 간격 조정 */
+    }
 
 }

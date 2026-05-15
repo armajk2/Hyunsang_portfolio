@@ -1,114 +1,74 @@
 export const worksData = [
   {
     id: "WUDL",
-    folder: "WUDL", // 프로젝트 폴더명
+    folder: "WUDL",
     title: "WUDL",
     period: "2025.12 - 2026.03",
     category: "UX/UI",
-    fileName: {
-      ko: "ko.md",
-      en: "en.md",
-      ja: "ja.md"
-    },
-    thumbnail: "/assets/works/haruyo/placeholder_16_9.webp",
-        desc: "Space bio-tech branding project."
-  },  
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Foreign student community app project."
+  },
   {
     id: "Haruyo",
-    folder: "Haruyo", // 프로젝트 폴더명
+    folder: "Haruyo",
     title: "Haruyo",
     period: "2025.12 - 2026.03",
     category: "Branding",
-    fileName: {
-      ko: "ko.md",
-      en: "en.md",
-      ja: "ja.md"
-    },
-    thumbnail: "/assets/works/haruyo/placeholder_16_9.webp",
-        desc: "Space bio-tech branding project."
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Greek yogurt branding system."
   },
-    {
+  {
     id: "Isilune",
-    folder: "Isilune", // 프로젝트 폴더명
+    folder: "Isilune",
     title: "Isilune",
     period: "2025.12 - 2026.03",
-    category: "Web, UI/UX, Branding",
-    fileName: {
-      ko: "ko.md",
-      en: "en.md",
-      ja: "ja.md"
-    },
-    thumbnail: "/assets/works/haruyo/placeholder_16_9.webp",
-        desc: "Space bio-tech branding project."
+    category: "Web, UX/UI, Branding",
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Space bio-tech branding project."
   },
-    {
-    id: "The redemption concert",
-    folder: "The redemption concert", // 프로젝트 폴더명
+  {
+    id: "Redemption",
+    folder: "The redemption concert",
     title: "The redemption concert",
     period: "2025.12 - 2026.03",
-    category: "Branding, Graphic Design",
-    fileName: {
-      ko: "ko.md",
-      en: "en.md",
-      ja: "ja.md"
-    },
-    thumbnail: "/assets/works/isilune-thumb.jpg",
-        desc: "Space bio-tech branding project."
+    category: "Branding, Graphic",
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Hollywood Undead concert mockup."
   },
-      {
-    id: "Death Encyclopedia",
-    folder: "Death Encyclopedia", // 프로젝트 폴더명
+  {
+    id: "Death",
+    folder: "Death Encyclopedia",
     title: "Death Encyclopedia",
     period: "2025.12 - 2026.03",
-    category: "Branding, UI/UX",
-    fileName: {
-      ko: "ko.md",
-      en: "en.md",
-      ja: "ja.md"
-    },
-    thumbnail: "/assets/works/death-encyclopedia-thumb.jpg",
-        desc: "Space bio-tech branding project."
+    category: "Branding, Editorial",
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Visualizing death across historical eras."
   },
-        {
-    id: "Let's be Friends with me",
-    folder: "Let's be Friends with me", // 프로젝트 폴더명
+  {
+    id: "Friends",
+    folder: "Let's be Friends with me",
     title: "Let's be Friends with me",
     period: "2025.12 - 2026.03",
-    category: "Branding, UI/UX",
-    fileName: {
-      ko: "ko.md",
-      en: "en.md",
-      ja: "ja.md"
-    },
-    thumbnail: "/assets/works/let-s-be-friends-with-me-thumb.jpg",
-        desc: "Space bio-tech branding project."
+    category: "Branding, UX/UI",
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Social platform branding."
   },
-        {
-    id: "Escape who",
-    folder: "Escape who", // 프로젝트 폴더명
+  {
+    id: "Escape",
+    folder: "Escape who",
     title: "Escape who",
     period: "2025.12 - 2026.03",
-    category: "Branding, UI/UX",
-    fileName: {
-      ko: "ko.md",
-      en: "en.md",
-      ja: "ja.md"
-    },
-    thumbnail: "/assets/works/escape-who-thumb.jpg",
-        desc: "A website project for green eco."
+    category: "Branding, UX/UI",
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "A website project for green eco."
   },
-        {
-    id: "Coding Selection",
-    folder: "Coding Selection", // 프로젝트 폴더명
+  {
+    id: "Coding",
+    folder: "Coding Selection",
     title: "Coding Selection",
     period: "2025.12 - 2026.03",
-    category: "Branding, UI/UX",
-    fileName: {
-      ko: "ko.md",
-      en: "en.md",
-      ja: "ja.md"
-    },
-    thumbnail: "/assets/works/coding-selection-thumb.jpg",
-        desc: "Space bio-tech branding project."
+    category: "Branding, UX/UI",
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Coding club collaborative project."
   },
 ];
