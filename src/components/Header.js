@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const Header = () => {
   const location = useLocation();
   const { lang, setLang } = useLanguage();
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false); // 시트에서 메뉴(Menu)로 명칭 변경
 
   const menuItems = [
     { name: 'Works', path: '/works' },
@@ -20,28 +20,37 @@ const Header = () => {
     { code: 'ja', display: 'JA' }
   ];
 
-const getActiveMenuName = () => {
-  // 1. 정확히 '/' 일 때는 'Home' 혹은 빈 값을 반환하여 Works와 분리합니다.
-  if (location.pathname === '/') return 'Home'; 
-  
-  // 2. /works 로 시작하는 경로만 'Works'로 인식합니다.
-  if (location.pathname.startsWith('/works')) return 'Works';
-  
-  // 3. 나머지는 기존과 동일하게 유지합니다.
-  if (location.pathname.startsWith('/blog')) return 'Blog';
-  if (location.pathname === '/about') return 'About';
-  
-  return 'Menu';
-};
+  const getActiveMenuName = () => {
+    if (location.pathname === '/') return 'Home'; 
+    if (location.pathname.startsWith('/works')) return 'Works';
+    if (location.pathname.startsWith('/blog')) return 'Blog';
+    if (location.pathname === '/about') return 'About';
+    return 'Menu';
+  };
 
-  // 페이지 이동 시 시트 닫기
+  // 페이지 이동 시 메뉴 닫기
   useEffect(() => {
-    setIsSheetOpen(false);
+    setIsMenuOpen(false);
   }, [location]);
+
+  // 메뉴 열릴 때 바디 스크롤 방지 (선택 사항)
+useEffect(() => {
+  if (isMenuOpen) {
+    // 배경 스크롤 완전히 차단
+    document.body.style.overflow = 'hidden';
+    document.body.style.height = '100%';
+    document.body.style.touchAction = 'none'; // 터치 이벤트 전파 방지
+  } else {
+    // 다시 복구
+    document.body.style.overflow = 'unset';
+    document.body.style.height = 'unset';
+    document.body.style.touchAction = 'unset';
+  }
+}, [isMenuOpen]);
 
   return (
     <header className="layout-container main-header">
-      {/* 1. 로고: 웹과 모바일 공통 */}
+      {/* 1. 로고 */}
       <div className="header-logo-container">
         <Link to="/" className="logo-link">
           <span className="nav-title">Hyunsang Jeong</span>
@@ -51,79 +60,63 @@ const getActiveMenuName = () => {
       {/* 2. 네비게이션 컨테이너 */}
       <nav className="header-nav-container">
         
-        {/* [모바일 전용: 바텀 시트 시스템] 
-            CSS에서 .mobile-only { display: block !important; } 설정을 통해 노출 확인 */}
+        {/* [모바일 전용: 햄버거 & 풀스크린 메뉴] */}
         <div className="header-nav-mobile mobile-only">
-          {/* 트리거 버튼: 화면 좌측 하단에 고정됨 */}
+          {/* 햄버거 트리거: 우측 상단 고정 */}
           <button 
-            className="mobile-bottom-trigger"
-            onClick={() => setIsSheetOpen(true)}
+            className={`hamburger-trigger ${isMenuOpen ? 'is-active' : ''}`}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle Menu"
           >
-            {getActiveMenuName().toUpperCase()}
+            <span className="burger-line"></span>
+            <span className="burger-line"></span>
           </button>
 
-          <AnimatePresence>
-            {isSheetOpen && (
-              <>
-                {/* 배경 블러 오버레이: Reset 컨셉 */}
-                <motion.div 
-                  className="sheet-overlay"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onClick={() => setIsSheetOpen(false)}
-                />
+          
+<AnimatePresence>
+  {isMenuOpen && (
+    <motion.div 
+      className="full-screen-menu"
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div className="menu-content">
+        <ul className="menu-list">
+          {menuItems.map((item) => (
+            <li key={item.name}>
+              <Link 
+                to={item.path} 
+                className={location.pathname.startsWith(item.path) ? 'active' : ''}
+              >
+                {item.name.toUpperCase()}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-                {/* 바텀 시트 본체: image_2b3e78.jpg 스타일 */}
-                <motion.div 
-                  className="bottom-sheet"
-                  initial={{ y: "100%" }}
-                  animate={{ y: "0%" }}
-                  exit={{ y: "100%" }}
-                  transition={{ type: "spring", damping: 25, stiffness: 200 }}
+        <div className="menu-footer">
+          <ul className="menu-lang-list">
+            {languages.map((l) => (
+              <li key={l.code}>
+                <button 
+                  onClick={() => setLang(l.code)}
+                  className={`lang-icon-btn ${lang === l.code ? 'is-active' : ''}`}
                 >
-                  <div className="sheet-handle" /> {/* 상단 핸들 바 */}
-                  
-                  <div className="sheet-content">
-                    {/* 카테고리 섹션 */}
-                    <div className="sheet-section">
-                      <ul className="sheet-menu-list">
-                        {menuItems.map((item) => (
-                          <li key={item.name}>
-                            <Link 
-                              to={item.path} 
-                              className={location.pathname === item.path ? 'active' : ''}
-                            >
-                              {item.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* 언어 선택 섹션 */}
-                    <div className="sheet-section">
-  <ul className="sheet-lang-icon-list">
-    {languages.map((l) => (
-      <li key={l.code}>
-        <button 
-          onClick={() => setLang(l.code)}
-          className={`lang-icon-btn ${lang === l.code ? 'is-active' : ''}`}
-        >
-          {l.display}
-        </button>
-      </li>
-    ))}
-  </ul>
-</div>
-                  </div>
-                </motion.div>
-              </>
-            )}
-          </AnimatePresence>
+                  {l.display}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
         </div>
 
-        {/* [웹/태블릿 전용: 기존 리스트 유지] */}
+        {/* [웹/태블릿 전용: 기존 유지] */}
         <div className="header-nav-pc pc-only">
           <ul className="header-nav-list">
             {menuItems.map((item) => (

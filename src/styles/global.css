@@ -814,224 +814,194 @@ img {
         margin-bottom: var(--s-4) !important;
         display: grid !important;
         /* 그리드 명시 */
+        z-index: 9999 !important;
+         /* 헤더가 항상 위에 있도록 */
     }
 
-    .header-logo-container {
-        grid-column: 1 / span 2 !important;
-    }
+/* --- 로고 (1번 칸) --- */
+.header-logo-container {
+    grid-column: 1 / 2 !important; /* 1번 선에서 2번 선까지 */
+    display: flex;
+    align-items: center;
+}
 
-    .header-nav-container {
-        grid-column: 3 / span 2 !important;
-    }
+.header-nav-container {
+    /* [수정] 3번 선부터 맨 마지막(-1) 선까지 영역을 잡습니다 */
+    grid-column: 3 / -1 !important; 
+    
+    display: flex !important;
+    justify-content: flex-end !important; /* 이제 우측 끝으로 붙을 공간이 생깁니다 */
+    align-items: center;
+    width: 100% !important; /* 부모 그리드 칸을 꽉 채우도록 */
+}
 
-    .header-nav-mobile {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr;
-        /* 3번, 4번 기둥 분할 */
-        gap: 8px;
-        width: 100%;
-    }
+
+/* 혹시 모르니 버튼 자체도 우측 정렬 확인 */
+.header-nav-mobile {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
 
     .header-nav-pc,
     .pc-only {
         display: none !important;
     }
 
-    /* 1. 시스템 레이어 및 트리거 */
-    .mobile-only {
-        display: contents !important;
-    }
 
-    .mobile-bottom-trigger {
-        display: block !important;
-        position: fixed !important;
-        bottom: var(--s-5) !important;
-        left: 20px !important;
-        z-index: 999;
-        /* 시트(1001)보다 낮게 설정 */
 
-        background: var(--green-100);
-        color: #fff;
-        border: none;
-        padding: 12px 30px;
-        border-radius: 4px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+.nav-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--clr-text-main, #000);
+}
 
-        font-family: 'BebasNum', sans-serif;
-        font-size: 1.3rem;
-        letter-spacing: 0.05em;
-        cursor: pointer;
-    }
+/* --- 2. Hamburger Trigger (디테일) --- */
+.hamburger-trigger {
+  width: 30px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10001 !important; /* 메뉴판(9000~10000)보다 무조건 높게 */
+}
 
-    /* 2. 배경 오버레이 (Reset 컨셉) */
-    .sheet-overlay {
-        display: block !important;
-        position: fixed !important;
-        /* inset: 0 대신 top, left, width, height로 더 명확하게 지정 */
-        top: 0 !important;
-        left: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
+.header-top-bar {
+    /* [핵심] 4단 그리드의 전체 너비를 차지하도록 설정 */
+    grid-column: 1 / -1 !important; 
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 80px;
+    /* padding은 이미 .layout-container에 있으니 0으로 두거나 조절하세요 */
+}
 
-        background-color: rgba(255, 255, 255, 0.72) !important;
-        z-index: 998 !important;
-        /* 시트(1001)보다 낮고 버튼(999)보다 높음 */
+.burger-line {
+  width: 100%;
+  height: 2px;
+  background-color: var(--clr-text-main, #000);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-        /* 클릭 이벤트 활성화 */
-        pointer-events: auto !important;
-        cursor: pointer;
-        visibility: visible !important;
-    }
+/* 햄버거 변형 (X 모양) */
+.hamburger-trigger.is-active .burger-line:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.hamburger-trigger.is-active .burger-line:nth-child(2) {
+  transform: translateY(-9px) rotate(-45deg);
+}
 
-    /* 3. 바텀시트 본체 */
-    .bottom-sheet {
-        position: fixed !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        z-index: 999 !important;
 
-        background: #ffffff !important;
-        border-radius: 32px 32px 0 0 !important;
-        padding: var(--s-4) !important;
-        box-shadow: 0 -10px 40px rgba(12, 43, 21, 0.25) !important;
+/* --- Full Screen Menu (The Reset Layer) --- */
+.full-screen-menu {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100dvh !important;
+    background-color: var(--green-10); /* 완전한 화이트 혹은 시스템 배경색 */
+    z-index: 9000 !important; /* 햄버거 버튼(9999)보다는 아래에 위치 */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 수직 중앙 정렬로 시선 집중 */
+    align-items: center;
+    padding: 0 var(--m-side);
+}
 
-        display: flex !important;
-        flex-direction: column;
-        align-items: center;
-        /* 전체 중앙 정렬 */
-    }
+/* --- Menu Content Layout --- */
+.menu-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 100px; /* 메인 메뉴와 언어 설정 사이의 과감한 여백 */
+    width: 100%;
+}
 
-    .sheet-handle {
-        width: 36px;
-        height: 4px;
-        background: #e5e5e5;
-        border-radius: 2px;
-        margin: 0 auto 32px;
-    }
+/* --- Main Menu List (Clear & Bold) --- */
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
 
-    .sheet-content {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        /* 전체 요소를 중앙으로 정렬 */
-    }
+.menu-list li {
+    margin-bottom: 30px; /* 리스트 사이의 여유 */
+}
 
-    /* 4. 시트 내부 섹션 공통 */
-    .sheet-section {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin-bottom: var(--s-6);
-    }
+.menu-list li a {
+    font-size: 2.5rem; /* 과감한 크기의 타이포그래피 */
+    font-weight: 500;
+    color: var(--clr-text-main, #000);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    transition: all 0.3s var(--t-smooth);
+    display: inline-block;
+}
 
-    .sheet-label {
-        font-family: 'BebasNum', sans-serif;
-        font-size: 0.75rem;
-        letter-spacing: 0.15em;
-        color: #a0a0a0;
-        margin-bottom: 20px;
-        text-align: center;
-    }
+/* 활성화 상태: Reset 컨셉에 맞춰 굵기로만 강조 */
+.menu-list li a.active {
+    font-weight: 800;
+}
 
-    /* 5. 카테고리 메뉴 (3단 그리드) */
-    .sheet-menu-list {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        width: 100%;
-        max-width: 340px;
-        padding: 0;
-        margin: 0 auto;
-        list-style: none;
-        /* 기둥 사이의 정렬을 확실히 하기 위해 추가 */
-        justify-items: center;
-        align-items: center;
-    }
+.menu-list li a:hover {
+    opacity: 0.4;
+    transform: scale(1.05); /* 미세한 반응으로 생동감 부여 */
+}
 
-    .sheet-menu-list li {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+/* --- Language Selection (Light & Sub) --- */
+.menu-footer {
+    width: 100%;
+}
 
-    .sheet-menu-list li a {
-        font-size: 1.4rem;
-        text-align: center;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        /* 기본: 얇고 흐리게 (Light) */
-        font-weight: 300;
-        color: #CCCCCC;
-    }
+.menu-lang-list {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    list-style: none;
+    padding: 0;
+}
 
-    /* 활성화: 두껍고 진하게 (Clear) */
-    .sheet-menu-list li a.active {
-        font-weight: 800;
-        color: var(--clr-text-main);
-    }
+.lang-icon-btn {
+    background: none;
+    border: none;
+    font-family: 'BebasNum', sans-serif; /* 현상님의 서체 시스템 */
+    font-size: 1.1rem;
+    color: var(--clr-text-sub, #999);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 10px;
+    position: relative;
+}
 
-    /* 6. 언어 아이콘 (확대 및 중앙 정렬) */
-    .sheet-lang-icon-list {
-        display: flex;
-        justify-content: center;
-        gap: 3rem;
-        padding: 0;
-        list-style: none;
-    }
+/* 현재 선택된 언어 강조: Minimal한 Underline */
+.lang-icon-btn.is-active {
+    color: var(--clr-text-main, #000);
+    font-weight: 700;
+}
 
-    .lang-icon-btn {
-        width: 5rem;
-        height: 5rem;
-        border-radius: 20%;
-        border: 1px solid #F0F0F0;
-        background: var(--green-10);
-        color: var(--clr-text-sub);
-        font-weight: 500;
+.lang-icon-btn.is-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 1px;
+    background-color: var(--clr-text-main, #000);
+}
 
-        font-family: 'BebasNum', sans-serif;
-        font-size: 1.2rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-    .lang-icon-btn.is-active {
-        background: var(--green-100);
-        color: #FFFFFF;
-        border-color: 1px solid var(--green-900);
-        font-weight: 700;
-        transform: scale(1.05);
-    }
-
-    .footer-role {
-        margin-bottom: var(--s-5);
-        color: var(--clr-text-sub);
-    }
-
-    .footer-social-group {
-        display: flex;
-        gap: var(--s-5);
-        align-items: center;
-    }
-
-    .social-icon-img {
-        width: 4rem;
-        height: 4rem;
-        object-fit: contain;
-        filter:none;
-        transition: all var(--t-fast);
-    }
-
-    .social-icon-link img {
-        filter: grayscale(80%);
-        opacity: 1;
-        transition: filter 0.3s ease, opacity 0.3s ease;
-    }
+.lang-icon-btn:hover {
+    color: var(--clr-text-main, #000);
+}
 
     /* 스타일 디테일 */
     .footer-name {
