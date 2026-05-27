@@ -16,7 +16,7 @@ const VideoPlayer = ({ src }) => {
 // 2. [신규] 고용량 아카이브 영상용 유튜브 플레이어 컴포넌트
 const YoutubePlayer = ({ url }) => {
   // 유튜브 URL에서 비디오 ID 11자리를 정규식으로 추출
-  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
   const match = url.match(regExp);
   const videoId = (match && match[2].length === 11) ? match[2] : null;
 
