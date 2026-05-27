@@ -72,12 +72,12 @@ export const worksData = [
     desc: "Coding club collaborative project."
   },
     {
-    id: "Coding",
-    folder: "WSWH",
-    title: "Coding Selection",
-    period: "2025.12 - 2026.03",
-    category: "Branding, UX/UI",
+    id: "wswh",
+    folder: "wswh",
+    title: "wswh",
+    period: "2024.03 - 2024.07",
+    category: "Editorial, Video, Media Art",
     fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
-    desc: "Coding club collaborative project."
+    desc: "This experimental project distorts familiar daily landscapes while leaving only the sound intact. The surreal contrast is documented through a video and an art book.."
   },
 ];
