@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import '../styles/markdown.css';
 
-// 1. 자동재생 비디오 컴포넌트
+// 1. 기존 자동재생 로컬 비디오 컴포넌트 (10MB 미만 숏폼/루프용)
 const VideoPlayer = ({ src }) => {
   const videoRef = useRef(null);
   return (
@@ -13,18 +13,36 @@ const VideoPlayer = ({ src }) => {
   );
 };
 
+// 2. [신규] 고용량 아카이브 영상용 유튜브 플레이어 컴포넌트
+const YoutubePlayer = ({ url }) => {
+  // 유튜브 URL에서 비디오 ID 11자리를 정규식으로 추출
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+  const match = url.match(regExp);
+  const videoId = (match && match[2].length === 11) ? match[2] : null;
+
+  if (!videoId) return null;
+
+  return (
+    <div className="youtube-video-container">
+      <iframe
+        src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&modestbranding=1&rel=0`}
+        title="Project Video Player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+      />
+    </div>
+  );
+};
+
 const MarkdownRenderer = ({ content, projectId }) => {
   // [System Logic] 넘버링 시스템 경로 변환
-const transformSrc = (src) => {
+  const transformSrc = (src) => {
     if (!src) return '';
-    // 이미 전체 경로(http나 /assets로 시작)가 적혀있으면 그대로 반환
     if (src.startsWith('http') || src.startsWith('/assets')) return src;
     
     const hasExtension = /\.(jpg|jpeg|png|gif|webp|mp4)$/i.test(src);
     const fileName = hasExtension ? src : `${src}.webp`;
     
-    // [현상님의 새로운 규칙 적용]
-    // 마크다운은 /posts/works/에 있지만, 이미지는 /assets/works/에서 가져옴
     return `/assets/works/${projectId}/${fileName}`;
   };
 
@@ -76,6 +94,13 @@ const transformSrc = (src) => {
               child.type === 'img' || (child.props && (child.props.src || child.props.node?.tagName === 'img'))
             );
 
+            // [추가 시스템 로직] 유튜브 링크 감지 엔진
+            // 마크다운에 적힌 이미지 주소가 youtube를 포함하는지 검사합니다.
+            const youtubeImage = images.find(img => img.props.src?.includes('youtube.com') || img.props.src?.includes('youtu.be'));
+            if (youtubeImage) {
+              return <YoutubePlayer url={youtubeImage.props.src} />;
+            }
+
             // 1. 6장 그리드
             if (images.length === 6) {
               return (
@@ -107,7 +132,7 @@ const transformSrc = (src) => {
               );
             }
 
-            // 3. 비디오 플레이어 (.mp4)
+            // 3. 기존 비디오 플레이어 (.mp4 로컬 자동재생용)
             const videoImage = images.find(img => transformSrc(img.props.src)?.toLowerCase().endsWith('.mp4'));
             if (videoImage) return <VideoPlayer src={transformSrc(videoImage.props.src)} />;
 
@@ -135,9 +160,13 @@ const transformSrc = (src) => {
             return <p className="body-text" {...props}>{children}</p>;
           },
           
-          img: ({node, ...props}) => (
-            <img className="content-image" src={transformSrc(props.src)} alt={props.alt || ""} loading="lazy" />
-          )
+          img: ({node, ...props}) => {
+            // 개별 img 태그에서도 유튜브 링크를 한 번 더 필터링해 줍니다.
+            if (props.src?.includes('youtube.com') || props.src?.includes('youtu.be')) {
+              return <YoutubePlayer url={props.src} />;
+            }
+            return <img className="content-image" src={transformSrc(props.src)} alt={props.alt || ""} loading="lazy" />;
+          }
         }}
       >
         {content}

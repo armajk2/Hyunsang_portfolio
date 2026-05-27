@@ -71,4 +71,13 @@ export const worksData = [
     fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
     desc: "Coding club collaborative project."
   },
+    {
+    id: "Coding",
+    folder: "WSWH",
+    title: "Coding Selection",
+    period: "2025.12 - 2026.03",
+    category: "Branding, UX/UI",
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Coding club collaborative project."
+  },
 ];
