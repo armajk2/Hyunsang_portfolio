@@ -73,8 +73,8 @@ export const worksData = [
     desc: "Visualizing death across historical eras."
   },
     {
-    id: "About-me",
-    folder: "about-me",
+    id: "About_me",
+    folder: "about_me",
     title: "About Me",
     period: "2024.05 - 2024.07",
     category: "Web, UX/UI",
