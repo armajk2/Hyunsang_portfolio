@@ -49,12 +49,23 @@ const WorkDetail = () => {
               <p className="caption label">Role</p>
               <p className="caption value">{work.category}</p>
             </div>
+
+            {/* 💡 [신규 시스템 추가] 프로젝트에 녹아든 디자인 & 테크 스택 명시 */}
+            {work.tools && work.tools.length > 0 && (
+              <div className="meta-item">
+                <p className="caption label">Tools</p>
+                <p className="caption value">
+                  {work.tools.join(', ')}
+                </p>
+              </div>
+            )}
           </div>
         </header>
 
         {/* 본문 영역: MarkdownRenderer가 이 안에서 100%로 작동함 */}
         <div className="detail-body">
-<MarkdownRenderer content={content} projectId={work.id} />        </div>
+          <MarkdownRenderer content={content} projectId={work.id} />
+        </div>
 
       </article>
     </main>

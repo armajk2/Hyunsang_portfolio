@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import '../styles/markdown.css';
 
-// 1. 기존 자동재생 로컬 비디오 컴포넌트 (10MB 미만 숏폼/루프용)
+// 1. 기존 자동재생 로컬 비디오 컴포넌트
 const VideoPlayer = ({ src }) => {
   const videoRef = useRef(null);
   return (
@@ -13,10 +13,9 @@ const VideoPlayer = ({ src }) => {
   );
 };
 
-// 2. [신규] 고용량 아카이브 영상용 유튜브 플레이어 컴포넌트
+// 2. 고용량 아카이브 영상용 유튜브 플레이어
 const YoutubePlayer = ({ url }) => {
-  // 유튜브 URL에서 비디오 ID 11자리를 정규식으로 추출
-const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
   const match = url.match(regExp);
   const videoId = (match && match[2].length === 11) ? match[2] : null;
 
@@ -34,12 +33,62 @@ const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
   );
 };
 
+// 3. 프리뷰와 다운로드 액션을 일체화한 PDF 아카이브 컴포넌트 (글자 제거 버전)
+const PdfDownloadCard = ({ src, alt, projectId }) => {
+  // src에서 순수 파일명만 안전하게 뽑아내어 프리뷰 webp 경로 생성
+  const pureFileName = src.split('/').pop(); 
+  const previewFileName = pureFileName.replace(/\.pdf$/i, '-preview.webp');
+  const previewSrc = `/assets/works/${projectId}/${previewFileName}`;
+
+  return (
+    <div className="pdf-archive-card" style={{ margin: '32px 0 56px 0', width: '100%' }}>
+      {/* 1. 첫 장면 프리뷰 이미지 */}
+      <div className="pdf-preview-box" style={{ borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--clr-border, #EAEAEA)', marginBottom: '24px' }}>
+        <img 
+          src={previewSrc} 
+          alt={`${alt || 'PDF'} Preview`} 
+          style={{ width: '100%', display: 'block', objectFit: 'cover' }} 
+        />
+      </div>
+      
+      {/* 2. 다운로드 액션 버튼 (설명 글자 영역을 완전히 제거) */}
+      <div className="pdf-action-box" style={{ textAlign: 'center' }}>
+        <a 
+          href={src} 
+          download
+          className="pdf-download-btn"
+          style={{
+            display: 'inline-block',
+            padding: '14px 40px', // 버튼 볼륨감을 위해 살짝 넓힘
+            backgroundColor: 'var(--green-100)',
+            color: '#FFF',
+            fontWeight: '600',
+            fontSize: '14px',
+            textDecoration: 'none',
+            borderRadius: '4px',
+            letterSpacing: '0.05em', // 영문 자간 최적화
+            transition: 'all 0.2s ease'
+          }}
+          onMouseOver={(e) => e.currentTarget.style.opacity = 0.85}
+          onMouseOut={(e) => e.currentTarget.style.opacity = 1}
+        >
+          DOWNLOAD PDF ARCHIVE
+        </a>
+      </div>
+    </div>
+  );
+};
+
 const MarkdownRenderer = ({ content, projectId }) => {
-  // [System Logic] 넘버링 시스템 경로 변환
+  // 넘버링 시스템 경로 변환
   const transformSrc = (src) => {
     if (!src) return '';
     if (src.startsWith('http') || src.startsWith('/assets')) return src;
     
+    // PDF 확장자 예외 처리 추가
+    const isPdf = /\.pdf$/i.test(src);
+    if (isPdf) return `/assets/works/${projectId}/${src}`;
+
     const hasExtension = /\.(jpg|jpeg|png|gif|webp|mp4)$/i.test(src);
     const fileName = hasExtension ? src : `${src}.webp`;
     
@@ -95,10 +144,21 @@ const MarkdownRenderer = ({ content, projectId }) => {
             );
 
             // [추가 시스템 로직] 유튜브 링크 감지 엔진
-            // 마크다운에 적힌 이미지 주소가 youtube를 포함하는지 검사합니다.
             const youtubeImage = images.find(img => img.props.src?.includes('youtube.com') || img.props.src?.includes('youtu.be'));
             if (youtubeImage) {
               return <YoutubePlayer url={youtubeImage.props.src} />;
+            }
+
+            // 💡 [추가 시스템 로직] 마크다운 이미지 태그 내부의 PDF 감지 엔진
+            const pdfFile = images.find(img => img.props.src?.toLowerCase().endsWith('.pdf'));
+            if (pdfFile) {
+              return (
+                <PdfDownloadCard 
+                  src={transformSrc(pdfFile.props.src)} 
+                  alt={pdfFile.props.alt} 
+                  projectId={projectId} 
+                />
+              );
             }
 
             // 1. 6장 그리드
@@ -161,9 +221,12 @@ const MarkdownRenderer = ({ content, projectId }) => {
           },
           
           img: ({node, ...props}) => {
-            // 개별 img 태그에서도 유튜브 링크를 한 번 더 필터링해 줍니다.
             if (props.src?.includes('youtube.com') || props.src?.includes('youtu.be')) {
               return <YoutubePlayer url={props.src} />;
+            }
+            // 💡 개별 태그 렌더링에서도 PDF를 관찰하면 컴포넌트로 강제 전환
+            if (props.src?.toLowerCase().endsWith('.pdf')) {
+              return <PdfDownloadCard src={transformSrc(props.src)} alt={props.alt} projectId={projectId} />;
             }
             return <img className="content-image" src={transformSrc(props.src)} alt={props.alt || ""} loading="lazy" />;
           }

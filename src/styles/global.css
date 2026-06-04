@@ -461,9 +461,8 @@ img {
     line-height: 1.2;
 }
 .h2 {
-    font-size: var(--fs-h2);
+    font-size: calc(var(--fs-h2)*1.2);
     font-weight: 700;
-    letter-spacing: -0.01em;
 }
 .body {
     font-size: var(--fs-body);
@@ -478,7 +477,8 @@ img {
 }
 
 .tag {
-    font-size: calc(var(--fs-caption) * 0.8);
+    font-size: calc(var(--fs-caption) *1.2);
+    font-family: 'PretendardVar';
     color: var(--clr-text-main);
     text-transform: uppercase;
     letter-spacing: 0.02em;
