@@ -126,4 +126,31 @@ export const worksData = [
     fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
     desc: "Coding club collaborative project."
   },
+        {
+    id: "nick",
+    folder: "nick",
+    title: "Nickelodeon",
+    period: "2023.08 - 2025.12",
+    category: "Others",
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Motion graphic for the Nickelodeon."
+  },
+        {
+    id: "hangeul",
+    folder: "hangeul",
+    title: "Hangeul",
+    period: "2023.06 - 2023.08",
+    category: "Others",
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Merchandize design using the idea of Hangeul"
+  },
+          {
+    id: "color",
+    folder: "color",
+    title: "Colorful World",
+    period: "2023.03 - 2023.06",
+    category: "Others",
+    fileName: { ko: "ko.md", en: "en.md", ja: "ja.md" },
+    desc: "Original Animation"
+  },
 ];
