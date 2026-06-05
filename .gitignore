@@ -21,3 +21,4 @@ yarn-error.log*
 # 시스템 파일 (맥/윈도우 설정 파일)
 .DS_Store
 Thumbs.db
+*.MOV
