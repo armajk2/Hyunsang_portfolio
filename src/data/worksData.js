@@ -6,7 +6,7 @@ export const worksData = [
         period: "2026.02 - 2026.03",
         category: "IDENTITY",
         subcategory: ["Branding", "Package", "Graphic"],
-        tools: ["Illustrator", "Photoshop", "Blender"],
+        tools: ["Illustrator", "Photoshop", "Figma"],
         fileName: {
             ko: "ko.md",
             en: "en.md",
@@ -34,7 +34,7 @@ export const worksData = [
         period: "2025.09 - 2026.01",
         category: "DIGITAL",
         subcategory: ["Web", "UX/UI", "Branding"],
-        tools: ["Figma", "React", "Illustrator"],
+        tools: ["Figma", "React", "Illustrator", "Touch Designer"],
         fileName: {
             ko: "ko.md",
             en: "en.md",
@@ -44,11 +44,11 @@ export const worksData = [
     }, {
         id: "Redemption",
         folder: "redemption",
-        title: "The redemption concert",
+        title: "The Redemption Concert",
         period: "2025.09 - 2025.12",
         category: "IDENTITY",
         subcategory: ["Branding", "Graphic"],
-        tools: ["Illustrator", "Photoshop", "InDesign"],
+        tools: ["Illustrator", "Photoshop", "Blender, Gemini"],
         fileName: {
             ko: "ko.md",
             en: "en.md",
@@ -62,7 +62,7 @@ export const worksData = [
         period: "2025.09 - 2025.10",
         category: "MOTION",
         subcategory: ["Video", "Media Art"],
-        tools: ["TouchDesigner", "After Effects", "Premiere Pro"],
+        tools: ["TouchDesigner"],
         fileName: {
             ko: "ko.md",
             en: "en.md",
@@ -90,7 +90,7 @@ export const worksData = [
         period: "2024.09 - 2024.11",
         category: "DIGITAL",
         subcategory: ["Web", "3D Interaction"],
-        tools: ["Spline", "Three.js", "React", "Figma"],
+        tools: ["Spline"],
         fileName: {
             ko: "ko.md",
             en: "en.md",
@@ -114,11 +114,11 @@ export const worksData = [
     }, {
         id: "About_me",
         folder: "about_me",
-        title: "About Me",
+        title: "Booking Web",
         period: "2024.05 - 2024.07",
         category: "DIGITAL",
         subcategory: ["Web", "UX/UI"],
-        tools: ["React", "Figma", "Tailwind CSS"],
+        tools: ["React", "Figma"],
         fileName: {
             ko: "ko.md",
             en: "en.md",
@@ -132,7 +132,7 @@ export const worksData = [
         period: "2024.04 - 2024.05",
         category: "GRAPHIC",
         subcategory: ["Editorial", "Video"],
-        tools: ["InDesign", "Premiere Pro", "After Effects"],
+        tools: ["InDesign", "Premiere Pro", "After Effects", "Photoshop"],
         fileName: {
             ko: "ko.md",
             en: "en.md",
@@ -146,7 +146,7 @@ export const worksData = [
         period: "2023.09 - 2025.12",
         category: "MOTION",
         subcategory: ["Video", "Motion Graphics"],
-        tools: ["After Effects", "Premiere Pro", "Illustrator"],
+        tools: ["After Effects", "Illustrator"],
         fileName: {
             ko: "ko.md",
             en: "en.md",
@@ -154,27 +154,13 @@ export const worksData = [
         },
         desc: "A collection of video works created using After Effects, showcasing various techniques and styles in motion graphics and visual effects."
     }, {
-        id: "Escape",
-        folder: "escape",
-        title: "Escape who",
-        period: "2023.03 - 2023.07",
-        category: "DIGITAL",
-        subcategory: ["Web", "UX/UI"],
-        tools: ["Figma", "HTML/CSS", "JavaScript"],
-        fileName: {
-            ko: "ko.md",
-            en: "en.md",
-            ja: "ja.md"
-        },
-        desc: "A website project for green eco."
-    }, {
         id: "Coding",
         folder: "coding",
         title: "Coding Works",
         period: "2023.08 - 2025.12",
         category: "DIGITAL",
         subcategory: ["Web", "UX/UI"],
-        tools: ["React", "Figma", "JavaScript"],
+        tools: ["React", "Figma", "JavaScript", "Three.js"],
         fileName: {
             ko: "ko.md",
             en: "en.md",
@@ -188,7 +174,7 @@ export const worksData = [
         period: "2023.08 - 2025.12",
         category: "IDENTITY",
         subcategory: ["Branding", "Graphic"],
-        tools: ["Illustrator", "Photoshop", "Figma"],
+        tools: ["Figma", "Gemini"],
         fileName: {
             ko: "ko.md",
             en: "en.md",
@@ -198,7 +184,7 @@ export const worksData = [
     }, {
         id: "nick",
         folder: "nick",
-        title: "Nickelodeon",
+        title: "Nickelodeon Motion Graphic",
         period: "2023.08 - 2025.12",
         category: "MOTION",
         subcategory: ["Motion Graphics", "Video"],
@@ -244,7 +230,7 @@ export const worksData = [
         period: "2020 - 2026",
         category: "GRAPHIC",
         subcategory: ["Poster Design", "Graphic"],
-        tools: ["Photoshop", "Illustrator", "InDesign"],
+        tools: ["Photoshop", "Illustrator"],
         fileName: {
             ko: "ko.md",
             en: "en.md",

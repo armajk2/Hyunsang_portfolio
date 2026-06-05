@@ -35,6 +35,11 @@ const Works = () => {
     const navigationCategories = ['IDENTITY', 'GRAPHIC', 'DIGITAL', 'MOTION'];
 
     const toggleFilter = (cat) => {
+        // 💡 [UX 스크롤 매직] 카테고리 버튼을 누르는 순간 화면 최상단(y: 0)으로 스크롤을 튕겨줍니다.
+        // 포인터가 툭 끊기는 느낌이 싫다면 behavior: 'smooth'를 줄 수 있지만, 
+        // 필터링 결과물 반응 속도 체감을 높이려면 아래처럼 즉시 반응(인스턴트)형태가 포트폴리오 스튜디오 톤에 제일 잘 붙습니다.
+        window.scrollTo({ top: 0, behavior: 'auto' });
+
         if (cat === 'ALL') {
             setSelectedFilters([]);
             return;
