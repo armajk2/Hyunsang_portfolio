@@ -98,18 +98,7 @@ footer {
 
 /* src/styles/global.css */
 
-/* 1. 숫자 전용: Bebas Neue (상대 경로) */
-@font-face {
-    font-family: 'BebasNum';
-    src: url("./fonts/BebasNeue-Regular.ttf") format('truetype');
-    font-weight: normal;
-    font-style: normal;
-    /* 숫자 0-9만 이 폰트를 사용 */
-    unicode-range: U+0030-0039;
-    font-display: swap;
-    size-adjust: 115%;
-    letter-spacing: 20px;
-}
+
 
 /* 2. 일본어 전용: Pretendard JP Variable */
 @font-face {
@@ -174,7 +163,7 @@ html {
 
 body {
     /* 1. font-family 목록을 우리가 만든 순서대로 다시 정의합니다. */
-    font-family:'BebasNum',
+    font-family:
     /* 1순위: 숫자 전용 */
     'PretendardJPVar',
     /* 2순위: 일본어 가변 */
@@ -650,6 +639,7 @@ img {
     top: var(--h-header);
     background: var(--clr-bg);
     z-index: 1000;
+    height: 80px;
     /* 그리드 시스템 안에서 전체 영역을 차지하게 설정 */
     grid-column: 1 / -1;
     /* 내부 정렬 로직 */
@@ -660,32 +650,47 @@ img {
     /* 화면이 아주 좁아지면 자연스럽게 줄바꿈 */
     /* 간격 및 디자인 */
     gap: var(--s-3);
-    padding: var(--s-2) var(--s-inner-padding);
-    margin-bottom: var(--s-4);
+    padding: var(--s-2)var(--h-header);
 }
 
+
+/* 개별 버튼 기본 텍스트 뼈대 무드 */
 .filter-btn {
+    position: relative;
     white-space: nowrap;
-    /* 단어가 잘리지 않게 보호 */
     flex-shrink: 0;
     font-size: var(--fs-body);
-    color: var(--green-50);
+    font-family: inherit;
     cursor: pointer;
     border: none;
     background: none;
+    padding: var(--s-2)var(--s-4);
+    background-color: transparent; 
+    color: var(--green-50);
     font-weight: 300;
-    transition: color 0.2s ease;
-    padding: var(--s-2) var(--s-4);
-    border-radius: 4px;
-    background-color: rgba(252, 252, 252, 0.8);
-    /* 맑은 화이트 배경 */
-
+    transition: color 0.2s ease, font-weight 0.2s ease;
 }
 
-.filter-btn.active,
+/* 마우스 호버 시 선명하고 굵어지는 피드백 */
 .filter-btn:hover {
+    color: #818181;
     font-weight: 600;
 }
+
+/* 활성화 고정 상태 */
+.filter-btn.active {
+    font-weight: 700;
+}
+
+/* 💡 자석 언더라인 위치 정밀 제어 뼈대 */
+.active-line {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: '2px'; /* 두께 제어 */
+}
+
 
 .tag-container {
     display: flex;
@@ -737,7 +742,6 @@ img {
     }
 
     .header-lang-list {
-        font-family: 'BebasNum', sans-serif;
         /* 숫자가 포함된 언어 리스트에 포인트 부여 */
         font-size: 0.95rem;
         display: flex;
@@ -972,7 +976,6 @@ img {
 .lang-icon-btn {
     background: none;
     border: none;
-    font-family: 'BebasNum', sans-serif; /* 현상님의 서체 시스템 */
     font-size: 1.1rem;
     color: var(--clr-text-sub, #999);
     cursor: pointer;

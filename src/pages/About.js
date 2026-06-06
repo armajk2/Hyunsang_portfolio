@@ -5,21 +5,28 @@ import '../styles/about.css';
 
 const About = () => {
   const { lang } = useLanguage();
-  const [content, setContent] = useState({ philosophy: '', education: '', experience: '' });
+  const [content, setContent] = useState({ 
+    statement: '', 
+    education: '', 
+    experience: '', 
+    activities: '', 
+    capabilities: '' 
+  });
 
   useEffect(() => {
-    // 삭제됨: window.scrollTo(0, 0); -> 이제 자동으로 상단으로 이동하지 않습니다.
-
     const fetchContent = async () => {
       try {
         const res = await fetch(`/posts/about/${lang}.md`);
         const text = await res.text();
         
+        // --- 세퍼레이터 기준으로 5개 도메인 영역 파싱
         const sections = text.split('---'); 
         setContent({
-          philosophy: marked(sections[0] || ''),
+          statement: marked(sections[0] || ''),
           education: marked(sections[1] || ''),
-          experience: marked(sections[2] || '')
+          experience: marked(sections[2] || ''),
+          activities: marked(sections[3] || ''),
+          capabilities: marked(sections[4] || '')
         });
       } catch (err) {
         console.error("Content loading failed");
@@ -28,25 +35,32 @@ const About = () => {
     fetchContent();
   }, [lang]);
 
+  // 다국어 라벨 매칭 맵 시스템
+  const labels = {
+    statement: { ko: 'Statement', ja: 'Statement', en: 'Statement' },
+    education: { ko: 'Education', ja: 'Education', en: 'Education' },
+    experience: { ko: 'Experience', ja: 'Experience', en: 'Experience' },
+    activities: { ko: 'Activities', ja: 'Activities', en: 'Activities' },
+    capabilities: { ko: 'Capabilities', ja: 'Capabilities', en: 'Capabilities' },
+    contact: { ko: 'Contact', ja: 'Contact', en: 'Contact' }
+  };
+
   const categories = [
-    { id: 'philosophy', label: lang === 'ko' ? '정현상에 대한 설명' : lang === 'ja' ? 'ヒョンサンについて' : 'About Hyunsang', data: content.philosophy },
-    { id: 'education', label: lang === 'ko' ? '학력' : lang === 'ja' ? '学歴' : 'Education', data: content.education },
-    { id: 'experience', label: lang === 'ko' ? '대외활동' : lang === 'ja' ? '課外活動' : 'Experience', data: content.experience },
+    { id: 'statement', label: labels.statement[lang], data: content.statement },
+    { id: 'education', label: labels.education[lang], data: content.education },
+    { id: 'experience', label: labels.experience[lang], data: content.experience },
+    { id: 'activities', label: labels.activities[lang], data: content.activities },
+    { id: 'capabilities', label: labels.capabilities[lang], data: content.capabilities },
   ];
 
   return (
     <main className="about-page">
       <div className="about-grid-container">
         
-        <header className="about-intro-full">
-          <h1 className="about-hero-text">
-            Designing <span className="weight-700">Systems</span>,<br/>
-            Not Just Interfaces.
-          </h1>
-        </header>
 
+        {/* 1~5단: 마크다운 연동 루프 세일링 */}
         {categories.map((cat) => (
-          <section key={cat.id} className="about-row">
+          <section key={cat.id} className={`about-row about-${cat.id}`}>
             <div className="about-category-col">
               <h2 className="about-caption">{cat.label}</h2>
             </div>
@@ -60,18 +74,14 @@ const About = () => {
           </section>
         ))}
 
+        {/* 6단: CONTACT 정적 섹션 영역 */}
         <section className="about-row about-contact">
           <div className="about-category-col">
-            <h2 className="about-caption">Get in touch</h2>
+            <h2 className="about-caption">{labels.contact[lang]}</h2>
           </div>
           
           <div className="about-content-col">
             <div className="about-contact-content">
-              <p className="about-contact-desc">
-                {lang === 'ko' ? '함께 하는 그 날을 기대하며, 언제든지 연락 주세요.' : 
-                 lang === 'ja' ? '一緒に働ける日を楽しみにしています。いつでもご連絡ください。' : 
-                 'Looking forward to the day we can work together. Feel free to reach out anytime.'}
-              </p>
               <a href="mailto:hyunsang.design@gmail.com" className="about-email-link">
                 hyunsang.design@gmail.com
               </a>

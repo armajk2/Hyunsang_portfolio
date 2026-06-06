@@ -1,142 +1,182 @@
+/* ==========================================================================
+   01. BASE LAYOUT
+   ========================================================================== */
 .about-page {
+    /* 부모인 .layout-container의 12등분 그리드 칸을 꽉 채우도록 설정 */
+    grid-column: 1 / -1; 
     width: 100%;
-    background-color: var(--clr-bg);
-}
 
-.about-grid-container {
+    box-sizing: border-box;
+
+    /* 하위 행들을 아래로 단정하게 나열하기 위한 플렉스 박스 */
     display: flex;
     flex-direction: column;
-    margin: 0 auto;
-    padding: 0 var(--m-side);
     gap: var(--s-6);
-    margin-bottom: var(--s-8);
-    grid-template-columns: repeat(12, 1fr);
-
+    padding: 0 var(--m-side)var(--s-6);
 }
 
-.about-intro-full {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    column-gap: var(--gutter);
-}
+/* ==========================================================================
+   02. HEADER HERO SECTION
+   ========================================================================== */
 
-.about-hero-text {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    grid-column: 2 / 12;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--green-900);
-    padding-bottom: var(--s-4);
-    border-bottom: 2px solid var(--green-900);
 
-}
-
-/* 2단 그리드 로우 */
+/* ==========================================================================
+   03. ROW & COLS (12컬럼 내 절대 좌표 매칭 — WEB STANDARD)
+   ========================================================================== */
 .about-row {
+    width: 100%;
     display: grid;
+    /* 부모 내부에서 다시 독립적인 12등분 라인을 그어 좌표를 생성합니다 */
     grid-template-columns: repeat(12, 1fr);
     column-gap: var(--gutter);
+    
+    padding-top: var(--s-6);
 }
 
-/* 좌측 카테고리 (1~3번 컬럼) */
+/* 💡 좌측: 카테고리 캡션 (3번 컬럼부터 시작하여 4번 칸까지 차지) */
 .about-category-col {
-    grid-column: 1 / 5;
-    text-align: right;
+    grid-column: 4 / span 2; /* 3번 선에서 시작, 2칸 소모 (3, 4번 칸 차지) */
+    position: sticky;
+    top: var(--s-4);
 }
 
 .about-caption {
-    font-size: var(--fs-h1);
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--clr-text-main);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--clr-text-caption);
 }
 
-/* 우측 콘텐츠 (4~12번 컬럼) */
+/* 💡 우측: 마크다운 본문 내용 (7번 컬럼부터 시작하여 10번 칸까지 총 4칸 차지) */
 .about-content-col {
-    grid-column: 6 / 12;
+    grid-column: 6 / 11; /* 7번 선에서 시작하여 11번 선 직전(10번 칸)까지 지정 */
+    width: 100%;
 }
 
-/* 마크다운 렌더링 내부 요소 직접 스타일링 */
+/* ==========================================================================
+   04. MARKDOWN CONTENT STYLE (TYPOGRAPHY SYSTEM)
+   ========================================================================== */
 .about-md-render {
     font-size: var(--fs-body);
-    line-height: 1.7;
+    line-height: 1.65;
     color: var(--clr-text-main);
-    word-break: keep-all;
 }
 
 .about-md-render p {
+    font-weight: 300;
     margin-bottom: var(--s-4);
+}
+
+.about-md-render p:last-child {
+    margin-bottom: 0;
 }
 
 .about-md-render strong {
+    color: var(--green-100);
     font-weight: 600;
 }
 
-.about-contact {
-    margin-top: var(--s-10);
-    /* 이전 섹션과 충분한 거리 */
-    padding-bottom: var(--s-10);
+.about-md-render ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.about-md-render li {
+    font-weight: 300;
+    margin-bottom: var(--s-3);
+}
+
+.about-md-render li:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   05. CONTACT SECTION
+   ========================================================================== */
+.about-contact-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
 }
 
 .about-contact-desc {
-    font-size: var(--fs-body);
-    line-height: 1.6;
-    margin-bottom: var(--s-4);
-    color: var(--clr-text-main);
+    font-weight: 300;
+    color: var(--clr-text-sub);
 }
 
 .about-email-link {
-    display: inline-block;
-    /* 폰트 크기를 강조하여 에디토리얼 느낌 극대화 */
-    font-size: clamp(1rem, 4vw, 1.5rem);
-    font-weight: 300;
-    color: var(--green-900);
+    font-size: var(--fs-nav);
+    font-weight: 500;
+    color: var(--clr-text-main);
     text-decoration: none;
-    position: relative;
-    padding: var(--s-2);
-    transition: color 0.3s ease;
-    background-color: var(--green-10);
-}
-
-/* 밑줄 애니메이션 (브라운 네비게이션과 통일감) */
-.about-email-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background-color: currentColor;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    display: inline-block;
+    align-self: flex-start;
+    border-bottom: 1px solid var(--clr-text-main);
+    padding-bottom: var(--s-1);
+    transition: opacity var(--t-fast), transform var(--t-fast);
 }
 
 .about-email-link:hover {
-    color: var(--green-10);
-    background-color: var(--green-900);
-    font-weight: 500;
-    /* 포인트 컬러 활용 */
+    opacity: 0.5;
+    transform: translateY(-1px);
 }
 
+/* ==========================================================================
+   06. RESPONSIVE BREAKPOINTS (태블릿 & 모바일 리밸런싱)
+   ========================================================================== */
 
-
-
-
-
-/* 모바일 대응: 12그리드를 해제하고 세로로 쌓음 */
-@media (max-width: 768px) {
-    .about-row {
-        display: block;
+/* 📱 TABLET (1200px 이하 — 가로폭 압착 방지를 위한 마진 확보) */
+@media (max-width: 1200px) {
+    .about-page {
+        padding-top: var(--s-5);
+        padding-bottom: var(--s-7);
     }
-    .about-category-col {
-        text-align: left;
-        border-right: none;
-        border-bottom: 1px solid var(--clr-border-light);
-        margin-bottom: var(--s-4);
-        padding-bottom: var(--s-2);
-    }
+
+    /* 화면이 좁아지는 구간이므로 시작점 여백을 한 칸씩 앞으로 당겨 가독성 방어 */
     .about-hero-text {
-        font-size: 2.5rem;
+        grid-column: 5 / 12;
+    }
+
+    .about-category-col {
+        grid-column: 2 / span 2; /* 2번 컬럼부터 시작 */
+    }
+
+    .about-content-col {
+        grid-column: 5 / 12;    /* 5번 컬럼부터 끝까지 밀기 */
+    }
+}
+
+/* 📱 MOBILE (768px 이하 — 좌표계를 풀고 수직 정렬) */
+@media (max-width: 768px) {
+    .about-page {
+        row-gap: var(--s-5);
+    }
+
+    /* 모바일에서는 좌측 여백을 0으로 처리하여 전체 너비 사용 */
+    .about-hero-text,
+    .about-category-col,
+    .about-content-col {
+        grid-column: 1 / -1;
+    }
+
+    .about-row {
+        grid-template-columns: 1fr;
+        gap: var(--s-2);
+        padding-top: var(--s-3);
+    }
+
+    .about-category-col {
+        position: relative;
+        top: 0;
+    }
+
+    .about-caption {
+        letter-spacing: 0.08em;
+    }
+
+    .about-email-link {
+        font-size: var(--fs-h2);
     }
 }

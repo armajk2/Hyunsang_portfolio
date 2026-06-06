@@ -1,95 +1,103 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { worksData } from '../data/worksData';
 import WorkCard from '../components/WorkCard';
 
-// 1. 새롭게 확정한 4대 도메인 텍스트와 서브 카테고리를 아우르는 컬러 시스템 리셋
+// 카테고리 활성화 시 언더라인 및 활성 상태 컬러 매칭용 시스템
 const CATEGORY_COLORS = {
-    // 4대 축 깔끔한 도메인 컬러 시스템
-    'IDENTITY': '#FF6B6B',   // Muted Red
-    'GRAPHIC': '#F5A623',    // Orange
-    'DIGITAL': '#4A90E2',    // Soft Blue
-    'MOTION': '#01886b',     // Mint
-    
-    // 서브 카테고리 컬러 매칭 (WorkCard 렌더링용)
-    'Branding': '#FF6B6B',
-    'Package': '#F5A623',
-    'Graphic': '#F5A623',
-    'Editorial': '#7baa7f',
-    'UX/UI': '#4A90E2',
-    'Web': '#4A90E2',
-    'Video': '#01886b',
-    'Animation': '#01886b',
-    'Media Art': '#01886b',
-    'Motion Graphics': '#01886b',
-    '3D Interaction': '#01886b',
-    'Merchandising': '#FF6B6B',
-
+    'IDENTITY': '#FF6B6B',
+    'GRAPHIC': '#F5A623',
+    'DIGITAL': '#4A90E2',
+    'MOTION': '#01886b',
     'DEFAULT': '#000000'
 };
 
 const Works = () => {
-    // 기존 단일 토글 상태 구조 유지
-    const [selectedFilters, setSelectedFilters] = useState([]);
+    // 세션 스토리지에서 마지막으로 선택한 필터 복원
+    const [selectedFilters, setSelectedFilters] = useState(() => {
+        const savedFilter = sessionStorage.getItem('selected_portfolio_filter');
+        return savedFilter ? [savedFilter] : [];
+    });
 
-    // 2. 화면 상단에 정렬할 카테고리 순서를 명확하게 배열로 고정합니다. (가장 정갈한 UI 배치)
-    const navigationCategories = ['IDENTITY', 'GRAPHIC', 'DIGITAL', 'MOTION'];
+    const navigationCategories = ['ALL', 'IDENTITY', 'GRAPHIC', 'DIGITAL', 'MOTION'];
+
+    useEffect(() => {
+        const savedFilter = sessionStorage.getItem('selected_portfolio_filter');
+        if (savedFilter) {
+            setSelectedFilters([savedFilter]);
+        }
+    }, []);
 
     const toggleFilter = (cat) => {
-        // 💡 [UX 스크롤 매직] 카테고리 버튼을 누르는 순간 화면 최상단(y: 0)으로 스크롤을 튕겨줍니다.
-        // 포인터가 툭 끊기는 느낌이 싫다면 behavior: 'smooth'를 줄 수 있지만, 
-        // 필터링 결과물 반응 속도 체감을 높이려면 아래처럼 즉시 반응(인스턴트)형태가 포트폴리오 스튜디오 톤에 제일 잘 붙습니다.
+        // 카테고리 클릭 시 화면 최상단 복귀
         window.scrollTo({ top: 0, behavior: 'auto' });
 
         if (cat === 'ALL') {
             setSelectedFilters([]);
+            sessionStorage.removeItem('selected_portfolio_filter');
             return;
         }
-        // 단일 선택 라디오 토글 핸들러
-        setSelectedFilters(prev => prev.includes(cat) ? [] : [cat]);
+
+        setSelectedFilters(prev => {
+            if (prev.includes(cat)) {
+                sessionStorage.removeItem('selected_portfolio_filter');
+                return [];
+            } else {
+                sessionStorage.setItem('selected_portfolio_filter', cat);
+                return [cat];
+            }
+        });
     };
 
-    // 데이터 필터링 로직
+    const currentActive = selectedFilters.length === 0 ? 'ALL' : selectedFilters[0];
+
     const filteredWorks = selectedFilters.length === 0
         ? worksData
         : worksData.filter(work => selectedFilters.includes(work.category));
 
     return (
         <main className="layout-container">
+            {/* 필터 네비게이션 바 */}
             <nav className="filter-nav">
-                <button 
-                    onClick={() => toggleFilter('ALL')}
-                    className={`filter-btn ${selectedFilters.length === 0 ? 'active' : ''}`}
-                    style={{
-                        color: selectedFilters.length === 0 ? '#000' : '#D1D1D1',
-                        fontWeight: selectedFilters.length === 0 ? '700' : '400'
-                    }}
-                >
-                    ALL
-                </button>
-
                 {
-                    // 3. 고정된 네비게이션 순서대로 상단 필터 바를 단정하게 뿌려줍니다.
                     navigationCategories.map((cat) => {
-                        const isActive = selectedFilters.includes(cat);
-                        const activeColor = CATEGORY_COLORS[cat] || CATEGORY_COLORS['DEFAULT'];
+                        const isActive = currentActive === cat;
+                        // 활성화 상태일 때 씌워줄 고유 도메인 컬러 매칭
+                        const activeColor = cat === 'ALL' ? '#000000' : (CATEGORY_COLORS[cat] || CATEGORY_COLORS['DEFAULT']);
 
                         return (
                             <button 
                                 key={cat} 
                                 onClick={() => toggleFilter(cat)}
-                                className={`filter-btn ${isActive ? 'active' : ''}`} 
-                                style={{
-                                    color: isActive ? activeColor : '#818181',
-                                    fontWeight: isActive ? '700' : '400'
-                                }}
+                                className={`filter-btn ${isActive ? 'active' : ''}`}
+                                // 💡 인라인 컬러 값은 활성화 상태일 때만 스타일을 부여하고, 
+                                // 비활성 상태일 때는 undefined로 비워두어 외부 CSS 파일의 :hover 컬러가 자연스럽게 먹히도록 열어둡니다.
+                                style={{ color: isActive ? activeColor : undefined }}
                             >
-                                {cat}
+                                {/* 마우스 호버 시 자간이 부드럽게 늘어나는 프레임 모션 스팬 */}
+                                <motion.span
+                                    whileHover={{ letterSpacing: '0.08em' }}
+                                    transition={{ duration: 0.15 }}
+                                >
+                                    {cat}
+                                </motion.span>
+
+                                {/* 💡 슬라이딩 언더라인 (자석 밑줄 효과) */}
+                                {isActive && (
+                                    <motion.div
+                                        layoutId="activeUnderline"
+                                        className="active-line"
+                                        style={{ backgroundColor: activeColor }}
+                                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                                    />
+                                )}
                             </button>
                         );
                     })
                 }
             </nav>
 
+            {/* 카드 리스트 래퍼 영역 */}
             <div className="works-wrapper">
                 {
                     filteredWorks.map((work) => (

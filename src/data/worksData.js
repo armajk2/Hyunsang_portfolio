@@ -170,7 +170,7 @@ export const worksData = [
     }, {
         id: "Cellavie",
         folder: "cellavie",
-        title: "Cellavie",
+        title: "Cellavie PDP",
         period: "2023.08 - 2025.12",
         category: "IDENTITY",
         subcategory: ["Branding", "Graphic"],
@@ -223,19 +223,5 @@ export const worksData = [
             ja: "ja.md"
         },
         desc: "Original Animation"
-    }, {
-        id: "poster",
-        folder: "poster",
-        title: "Poster Collection",
-        period: "2020 - 2026",
-        category: "GRAPHIC",
-        subcategory: ["Poster Design", "Graphic"],
-        tools: ["Photoshop", "Illustrator"],
-        fileName: {
-            ko: "ko.md",
-            en: "en.md",
-            ja: "ja.md"
-        },
-        desc: "Original Animation"
-    }
+    },
 ];
