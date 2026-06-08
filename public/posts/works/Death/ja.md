@@ -1,13 +1,17 @@
-## 概要
-ISILUNE（イシルーン）は、「精緻さ」と「適応力」を核心的価値として掲げる宇宙バイオテック企業です。
-本プロジェクトでは、不確実な環境下においても制御力を失わないブランドシステムを構築しました。
 
-![Main Visual](/posts/works/isilune/isilune-main.jpg)
-*メインビジュアル：精緻なグリッドシステムの適用*
+![Thumbnail](thumbnail.webp)
 
-## デザイン戦略
-ブラウン（Braun）の設計哲学に基づき、すべてのUI要素は8ポイントのグリッドシステムの上に配置されています。
+![wswh_capture_01](01)
 
-![Detail Cut](/posts/works/isilune/isilune-detail.jpg)
+![wswh_capture_02](02)
 
-> 「デザインとは、問題を解決する論理的なプロセスである。」
+![wswh_capture_03](03)
+
+![wswh_capture_04](04)
+
+![wswh_mixed_01](05)
+
+![wswh_mixed_01](06)
+
+![wswh_mixed_01](07)
+

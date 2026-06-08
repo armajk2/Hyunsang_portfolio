@@ -1,9 +1,14 @@
+![Thumbnail](thumbnail.webp)
+
+![wswh Archive Video](https://youtu.be/Kc5zMNoqtvU)
+
+![wswh_capture_01](01)
+![wswh_capture_02](02)
+![wswh_capture_03](03)
+![wswh_capture_04](04)
+
+![wswh_mixed_01](05)
+
+
 ## Overview
-ISILUNE is a space bio-tech enterprise centered on precision and adaptation. 
-In this project, I developed a brand system that maintains control in uncertain environments.
-
-![Main Visual](/assets/works/isilune-main.jpg)
-*Key Visual: Application of a precise grid system*
-
-## Design Strategy
-Based on Braun's design philosophy, all UI elements are positioned on an 8-point grid.
+This project explores a sensory contrast where familiar, everyday landscapes are unrealistically transformed and distorted, while auditory elements (sound) remain perfectly intact. This experimental visual journey and its record of distortion are captured through both video and a physical art book format.

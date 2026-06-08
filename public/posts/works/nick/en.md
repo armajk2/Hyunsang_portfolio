@@ -1,9 +1,6 @@
-## Overview
-ISILUNE is a space bio-tech enterprise centered on precision and adaptation. 
-In this project, I developed a brand system that maintains control in uncertain environments.
 
-![Main Visual](/assets/works/isilune-main.jpg)
-*Key Visual: Application of a precise grid system*
+![wswh Archive Video](https://youtu.be/4UkOY-Ma0oo?si=17FMsSzk9lCTpp03)
 
-## Design Strategy
-Based on Braun's design philosophy, all UI elements are positioned on an 8-point grid.
+![main](01)
+
+![전체 프로젝트의 상세 스토리가 담긴 아카이브 PDF를 소장할 수 있습니다.](nick.pdf)

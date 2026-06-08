@@ -84,7 +84,7 @@ export const worksData = [
         },
         desc: "A collection of interactive media art pieces created using Touch Designer, showcasing real-time visual effects and generative design techniques."
     }, {
-        id: "Graphic Archive Web",
+        id: "graphic-archive-web",
         folder: "graphic-archive-web",
         title: "Graphic Archive Web",
         period: "2025.03 - 2026.07",

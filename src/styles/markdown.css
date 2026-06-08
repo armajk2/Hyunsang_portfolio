@@ -347,10 +347,10 @@
 
 /* 💡 [신규 시스템 3] 다중 프로젝트 통합 파일용 아코디언 시스템 (Details) */
 .markdown-content .project-archive-toggle {
-    border-top: 1px solid var(--clr-line);
-    padding: var(--s-4) 0;
-    margin: var(--s-3) 0 !important;
+    padding: var(--s-1) 0 var(--s-4) 0;
+    margin: var(--s-2) 0 !important;
     width: 100%;
+    border-bottom: 1px solid var(--clr-line);
 }
 
 .markdown-content .project-archive-toggle:last-of-type {
