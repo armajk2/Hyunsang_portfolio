@@ -11,13 +11,15 @@ const WorkDetail = () => {
   const [content, setContent] = useState('');
   const work = worksData.find(w => w.id === id);
 
-  useEffect(() => {
+useEffect(() => {
     window.scrollTo(0, 0);
     if (work) {
-      const folder = work.folder;
+      // 💡 원본 데이터 구조를 유지하면서, 경로 전용 소문자/공백제거 변수 생성
+      const safeFolder = work.folder.replace(/\s+/g, '').toLowerCase();
       const file = typeof work.fileName === 'object' ? work.fileName[lang] : work.fileName;
       
-      fetch(`/posts/works/${folder}/${file}`)
+      // 💡 fetch 경로에 work.folder 대신 safeFolder를 주입합니다.
+      fetch(`/posts/works/${safeFolder}/${file}`)
         .then(res => {
           if (!res.ok) throw new Error('File not found');
           return res.text();
@@ -27,6 +29,7 @@ const WorkDetail = () => {
     }
   }, [work, lang]);
 
+  
   if (!work) return <div className="layout-container">Project not found.</div>;
 
   return (

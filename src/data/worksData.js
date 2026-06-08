@@ -57,7 +57,7 @@ export const worksData = [
         desc: "Hollywood Undead concert mockup."
     }, {
         id: "Touch Designer",
-        folder: "touch-designer",
+        folder: "td",
         title: "Touch Designer Works",
         period: "2025.09 - 2025.10",
         category: "MOTION",
