@@ -42,6 +42,20 @@ export const worksData = [
         },
         desc: "Space bio-tech branding project."
     }, {
+        id: "isilune_video",
+        folder: "isilune_video",
+        title: "Isilune Video",
+        period: "2025.09 - 2026.01",
+        category: "DIGITAL",
+        subcategory: ["Branding", "Video"],
+        tools: ["Touch Designer", "After Effects", "Midjourney"],
+        fileName: {
+            ko: "ko.md",
+            en: "en.md",
+            ja: "ja.md"
+        },
+        desc: "Space bio-tech branding project."
+    },{
         id: "Redemption",
         folder: "redemption",
         title: "The Redemption Concert",
@@ -56,8 +70,8 @@ export const worksData = [
         },
         desc: "Hollywood Undead concert mockup."
     }, {
-        id: "Touch Designer",
-        folder: "td",
+        id: "touchdesigner",
+        folder: "touchdesigner",
         title: "Touch Designer Works",
         period: "2025.09 - 2025.10",
         category: "MOTION",
@@ -140,8 +154,8 @@ export const worksData = [
         },
         desc: "This experimental project distorts familiar daily landscapes while leaving only the sound intact. The surreal contrast is documented through a video and an art book.."
     }, {
-        id: "after effects",
-        folder: "after-effects",
+        id: "after_effects",
+        folder: "after_effects",
         title: "After Effects",
         period: "2023.09 - 2025.12",
         category: "MOTION",

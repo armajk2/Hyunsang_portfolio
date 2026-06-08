@@ -365,14 +365,15 @@ img {
     gap: var(--s-1);
 }
 .footer-link {
-    font-size: var(--fs-body);
-    color: var(--clr-text-sub);
+    font-size: var(--fs-caption);
+    color: var(--green-50);
     text-decoration: none;
     transition: color var(--t-fast);
 }
 
 .footer-link:hover {
-    color: var(--clr-text-main);
+    color: var(--green-10);
+    cursor: pointer;
 }
 
 .footer-bottom {
@@ -399,21 +400,21 @@ img {
 
 .thumbnail-box {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 9; /* 💡 웹과 모바일의 썸네일 비율 아키텍처 통일 */
     margin-bottom: var(--s-2);
     position: relative;
     overflow: hidden;
-    border-radius: 0.5rem;
+    border-radius: 4px; /* 기존 디자인 시스템 곡률 단위인 4px로 동기화 권장 */
     border: 1px solid var(--clr-line);
     background-color: var(--green-50);
-    /* 아주 연한 회색이나 미색 */
 }
 
 .thumbnail-box img {
     width: 100%;
     height: 100%;
-    /* [핵심] 비율을 유지하며 박스 안에 맞춤. 남는 공간은 배경색이 보임 */
-    object-fit: contain;
+    /* 💡 [핵심 교정] 여백을 남기는 contain 대신, 박스를 빈틈없이 가득 채우는 cover로 전환 */
+    object-fit: cover; 
+    object-position: center; /* 이미지의 중심축을 기준으로 크롭 제어 */
     transition: transform var(--t-smooth);
 }
 
@@ -441,46 +442,70 @@ img {
 .work-card:hover .hover-overlay {
     opacity: 1;
 }
-
-/* --- 5. Typography Classes (Global Rules) --- */
 .h1 {
     font-size: var(--fs-h1);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.2;
+    color: var(--clr-text-main);
 }
+
+/* [WEB] 카드별 프로젝트 타이틀 */
 .h2 {
-    font-size: calc(var(--fs-h2)*1.2);
+    font-size: calc(var(--fs-h2) * 1.1); /* 너무 비대해지지 않도록 미세 조정 */
     font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--clr-text-main);
+    margin-bottom: var(--s-1);
+    word-break: keep-all;
 }
+
+/* [WEB] 일반 본문 텍스트 */
 .body {
     font-size: var(--fs-body);
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--clr-text-main);
 }
+
+/* [WEB] 최하단 아카이브 상세 메타 데이터 (분류 · 연도) */
 .caption {
     font-size: var(--fs-caption);
-    color: var(--green-50);
+    font-weight: 400;
+    color: var(--clr-text-caption); /* 기존 var(--green-50)에서 가독성 좋은 서브 캡션 컬러로 매칭 */
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
 }
+
+/* [WEB] 메인 내비게이션 텍스트 */
 .nav-text {
     font-size: var(--fs-nav);
     font-weight: 500;
+    letter-spacing: -0.01em;
 }
 
+/* [WEB] 중간 카테고리 태그 시스템 */
 .tag {
-    font-size: calc(var(--fs-caption) *1.2);
-    font-family: 'PretendardVar';
-    color: var(--clr-text-main);
+    font-size: var(--fs-caption); /* 💡 캡션 규격과 서체 크기를 싱크하여 시각적 밀도 강화 */
+    font-family: 'PretendardVar', sans-serif;
+    font-weight: 500;
+    color: var(--clr-text-brand); /* 디자인 시스템 내 카테고리 강조용 브랜드/포인트 컬러 바인딩 */
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.05em; /* 맑고 Clear한 대문자 레이아웃을 위한 자간 오프셋 */
+    line-height: 1.4;
+    margin-bottom: var(--s-1);
+    display: block; /* 줄바꿈 규칙 강제 적용 */
 }
 
-/* --- 6. Works Main Grid --- */
 .works-wrapper {
-    grid-column: span 12;
+    grid-column: 1 / -1; /* grid-column: span 12보다 명확한 전체 영역 점유 명시 */
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     column-gap: var(--gutter);
     row-gap: var(--s-6);
     margin-top: var(--s-4);
+    width: 100%;
 }
 
 .detail-label-col {
@@ -633,28 +658,35 @@ img {
     line-height: 1.5;
 }
 
-/* Works.css */
+/* ==========================================================================
+   FILTER NAVIGATION SYSTEM
+   ========================================================================== */
+/* ==========================================================================
+   FILTER NAVIGATION SYSTEM (STABLE TYPOGRAPHY)
+   ========================================================================== */
+
 .filter-nav {
     position: sticky;
     top: var(--h-header);
     background: var(--clr-bg);
     z-index: 1000;
-    height: 80px;
-    /* 그리드 시스템 안에서 전체 영역을 차지하게 설정 */
+    
     grid-column: 1 / -1;
-    /* 내부 정렬 로직 */
+    width: 100%;
+    
     display: flex;
-    justify-content: center;
-    /* 중앙 정렬 */
+    justify-content: center; /* 한 가운데 정렬 */
+    align-items: center;
     flex-wrap: wrap;
-    /* 화면이 아주 좁아지면 자연스럽게 줄바꿈 */
-    /* 간격 및 디자인 */
-    gap: var(--s-3);
-    padding: var(--s-2)var(--h-header);
+    
+    padding: var(--s-3) 0;
+    gap: var(--s-1);
+    
+    border-bottom: 1px solid var(--clr-line);
+    box-sizing: border-box;
 }
 
-
-/* 개별 버튼 기본 텍스트 뼈대 무드 */
+/* 개별 버튼 기본 디자인 */
 .filter-btn {
     position: relative;
     white-space: nowrap;
@@ -664,33 +696,47 @@ img {
     cursor: pointer;
     border: none;
     background: none;
-    padding: var(--s-2)var(--s-4);
-    background-color: transparent; 
-    color: var(--green-50);
-    font-weight: 300;
-    transition: color 0.2s ease, font-weight 0.2s ease;
+    
+    padding: var(--s-2) var(--s-4);
+    color: var(--clr-text-caption); /* 평소 기본 색상 */
+    font-weight: 500; 
+    text-transform: uppercase;
+    
+    /* 💡 오직 컬러와 투명도만 부드럽게 전환 */
+    transition: color var(--t-fast) ease, opacity var(--t-fast) ease;
 }
 
-/* 마우스 호버 시 선명하고 굵어지는 피드백 */
+/* 호버 액션: 자간 흔들림 없이 색상만 부드럽게 변환 */
 .filter-btn:hover {
-    color: #818181;
-    font-weight: 600;
+    color: var(--clr-text-main);
+    opacity: 0.85; 
 }
 
-/* 활성화 고정 상태 */
+/* 활성화 고정 상태 (Active) */
 .filter-btn.active {
-    font-weight: 700;
+    color: var(--clr-text-main);
+    opacity: 1;
+    font-weight: 500; 
 }
 
-/* 💡 자석 언더라인 위치 정밀 제어 뼈대 */
-.active-line {
+/* 오직 활성화(Active) 상태에서만 밑에 깔리는 2px 라인 */
+.filter-btn::after {
+    content: '';
     position: absolute;
-    bottom: -2px;
-    left: 0;
-    right: 0;
-    height: '2px'; /* 두께 제어 */
+    bottom: 0;
+    left: var(--s-4);  
+    right: var(--s-4);
+    height: 2px;
+    background-color: var(--clr-text-main);
+    
+    transform: scaleX(0);
+    transition: transform var(--t-fast) ease;
 }
 
+/* 클릭되어 active 클래스가 붙었을 때만 라인이 펼쳐짐 */
+.filter-btn.active::after {
+    transform: scaleX(1);
+}
 
 .tag-container {
     display: flex;
@@ -754,20 +800,27 @@ img {
         /* 가변 서체를 활용한 강조 */
         border-bottom: 1px solid currentColor;
     }
-
-    .filter-nav {
-        grid-column: 2 / span 10;
-        /* 태블릿에서는 조금 더 넓게 사용 */
-        gap: var(--s-2);
+.filter-nav {
+        grid-column: 1 / -1;
+        top: 80px; /* 💡 태블릿 헤더 높이(80px)와 동일하게 강제 매칭 */
+        width: 100%;
+        padding: var(--s-2) 0;
+        gap: var(--s-1);
         justify-content: center;
-        /* 중앙 정렬로 안정감 부여 */
     }
 
     .filter-btn {
-        font-size: calc(var(--fs-body) * 0.6);
-        /* 가독성을 위해 살짝 조절 */
-        padding: var(--s-1) var(--s-4);
+        font-size: var(--fs-caption);
+        padding: var(--s-2) var(--s-3);
+    }
 
+    .filter-btn::after {
+        left: var(--s-3);
+        right: var(--s-3);
+    }
+
+    .works-wrapper {
+        row-gap: var(--s-5); /* 태블릿 환경에 맞춘 수직 간격 미세 축소 */
     }
 
 }
@@ -807,9 +860,9 @@ img {
     /* 3. 하단: 카피라이트 (4칸 점유) */
     .footer-bottom {
         grid-column: 1 / span 4 !important;
-        padding: var(--s-3) var(--s-5);
+        padding: var(--s-3) 0;
         margin-top: var(--s-4);
-        text-align: center;
+        text-align: left;
     }
 
     .main-header {
@@ -852,6 +905,16 @@ img {
         display: none !important;
     }
 
+.works-wrapper {
+        /* 부모 4단 그리드 규격 안에서 전체 폭 점유 */
+        grid-column: 1 / span 4 !important;
+        
+        /* 1열 종대 구조로 과감하게 전환하여 모바일 가독성 확보 */
+        grid-template-columns: 1fr !important;
+        
+        row-gap: var(--s-5) !important; /* 모바일 카드와 카드 사이의 수직 호흡 정돈 */
+        margin-top: var(--s-3);
+    }
 
 
 .nav-title {
@@ -901,22 +964,24 @@ img {
   transform: translateY(-9px) rotate(-45deg);
 }
 
-
-/* --- Full Screen Menu (The Reset Layer) --- */
+/* ==========================================================================
+   Full Screen Menu (The Reset Layer)
+   ========================================================================== */
 .full-screen-menu {
     position: fixed !important;
     top: 0;
     left: 0;
     width: 100vw !important;
     height: 100dvh !important;
-    background-color: var(--green-10); /* 완전한 화이트 혹은 시스템 배경색 */
-    z-index: 9000 !important; /* 햄버거 버튼(9999)보다는 아래에 위치 */
+    background-color: var(--clr-bg); /* 시스템 공통 백그라운드와 완전 동기화 */
+    z-index: 9000 !important;
     
     display: flex;
     flex-direction: column;
-    justify-content: center; /* 수직 중앙 정렬로 시선 집중 */
+    justify-content: center;
     align-items: center;
     padding: 0 var(--m-side);
+    box-sizing: border-box;
 }
 
 /* --- Menu Content Layout --- */
@@ -924,7 +989,7 @@ img {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 100px; /* 메인 메뉴와 언어 설정 사이의 과감한 여백 */
+    gap: var(--s-8); /* 고정 100px 대신 시스템 스페이싱 시스템 바인딩 */
     width: 100%;
 }
 
@@ -937,27 +1002,54 @@ img {
 }
 
 .menu-list li {
-    margin-bottom: 30px; /* 리스트 사이의 여유 */
+    margin-bottom: var(--s-4); /* 호흡의 간격 정돈 */
+}
+
+.menu-list li:last-child {
+    margin-bottom: 0;
 }
 
 .menu-list li a {
-    font-size: 2.5rem; /* 과감한 크기의 타이포그래피 */
+    position: relative;
+    font-size: clamp(2rem, 6vw, 3rem); /* 화면 크기에 맞춘 유동적 타이포그래피 */
     font-weight: 500;
-    color: var(--clr-text-main, #000);
+    color: var(--clr-text-main);
     text-decoration: none;
-    letter-spacing: -0.02em;
-    transition: all 0.3s var(--t-smooth);
+    letter-spacing: -0.03em; /* 타이포그래피 밀도 강화 */
+    text-transform: uppercase; /* 브랜드 아이덴티티 규칙 통일 */
     display: inline-block;
+    padding: var(--s-1) 0;
+    
+    /* 💡 오직 투명도만 부드럽게 제어 */
+    transition: opacity var(--t-fast) ease;
 }
 
-/* 활성화 상태: Reset 컨셉에 맞춰 굵기로만 강조 */
+/* 💡 과한 텍스트 굵기 변화(800) 제거: 픽셀 뒤틀림 방지 및 가상 라인 장식으로 격상 */
 .menu-list li a.active {
-    font-weight: 800;
+    font-weight: 500;
+    color: var(--clr-text-main);
 }
 
+/* 💡 메인 메뉴 항목 밑에도 단정한 언더라인 인터랙션 주입 */
+.menu-list li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--clr-text-main);
+    transform: scaleX(0);
+    transition: transform var(--t-fast) ease;
+}
+
+.menu-list li a.active::after {
+    transform: scaleX(1);
+}
+
+/* 💡 과한 스케일(scale) 모션 제거: 맑은 블러/투명도 피드백으로 정제 */
 .menu-list li a:hover {
     opacity: 0.4;
-    transform: scale(1.05); /* 미세한 반응으로 생동감 부여 */
 }
 
 /* --- Language Selection (Light & Sub) --- */
@@ -968,43 +1060,47 @@ img {
 .menu-lang-list {
     display: flex;
     justify-content: center;
-    gap: 40px;
+    gap: var(--s-4);
     list-style: none;
     padding: 0;
+    margin: 0;
 }
 
 .lang-icon-btn {
     background: none;
     border: none;
-    font-size: 1.1rem;
-    color: var(--clr-text-sub, #999);
+    font-size: var(--fs-caption); /* 전체 시스템의 캡션 서체 규격 적용 */
+    color: var(--clr-text-caption);
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease;
-    padding: 10px;
+    padding: var(--s-2);
     position: relative;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color var(--t-fast) ease;
 }
 
-/* 현재 선택된 언어 강조: Minimal한 Underline */
 .lang-icon-btn.is-active {
-    color: var(--clr-text-main, #000);
-    font-weight: 700;
+    color: var(--clr-text-main);
+    font-weight: 500; /* 두께 왜곡 해제 */
 }
 
+/* 💡 활성화 언더라인 디테일 칼라인 보정 */
 .lang-icon-btn.is-active::after {
     content: '';
     position: absolute;
     bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 15px;
+    left: var(--s-2);
+    right: var(--s-2);
     height: 1px;
-    background-color: var(--clr-text-main, #000);
+    background-color: var(--clr-text-main);
 }
 
 .lang-icon-btn:hover {
-    color: var(--clr-text-main, #000);
+    color: var(--clr-text-main);
 }
 
+/* --- Menu Close Trigger (우측 정렬 동기화) --- */
 .menu-close-trigger {
     position: absolute;
     width: 44px;
@@ -1013,22 +1109,24 @@ img {
     cursor: pointer;
     background: none;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    top: var(--h-header);
-    z-index: 9999; /* 메뉴 콘텐츠보다 상단 */
+    
+    /* 💡 상단 헤더 우측 라인 패딩과 정확히 일치시켜 레이아웃 그리드 탈출 차단 */
+    top: calc((var(--h-header) - 44px) / 2); 
+    right: var(--m-side);
+    z-index: 9999;
+    padding: 0;
 }
 
 .close-line {
     position: absolute;
-    width: 28px; /* 햄버거 버튼과 유사한 너비 */
-    height: 2px;
-    background-color: var(--clr-text-main, #000);
-    transition: transform 0.3s var(--t-smooth);
+    width: 24px; /* 28px에서 24px로 축소하여 더 예리하고 정교한 인상 부여 */
+    height: 1.5px; /* 2px에서 1.5px로 변경하여 라인 시스템 스펙 일치 */
+    background-color: var(--clr-text-main);
+    transition: opacity var(--t-fast) ease, transform var(--t-fast) ease;
 }
 
-/* X 모양 형성 */
 .close-line:nth-child(1) {
     transform: rotate(45deg);
 }
@@ -1037,11 +1135,10 @@ img {
     transform: rotate(-45deg);
 }
 
-/* 호버 시 디테일 (Light 컨셉) */
-.menu-close-trigger:hover .close-line {
+/* 💡 호버 시 덜덜거리는 연출 대신 투명도만 미니멀하게 다운 */
+.menu-close-trigger:hover {
     opacity: 0.5;
 }
-
 
     /* 스타일 디테일 */
     .footer-name {
@@ -1055,12 +1152,34 @@ img {
     }
 
     .filter-nav {
-        /* 모바일에서는 왼쪽부터 스크롤되는 게 더 "Clear" 할 수 있습니다 */
+        /* 💡 부모 그리드 시스템의 칸 제약을 풀고 플렉스 환경으로 강제 전환 */
+        display: flex !important;
+        grid-column: 1 / -1 !important;
+        width: 100vw !important; /* 💡 화면 전체 100% 폭 강제 점유 */
+        
+        /* 💡 그리드 컨테이너의 패딩 여백(side margin)을 상쇄하기 위한 마이너스 트릭 */
+        margin-left: calc(var(--m-side) * -1) !important; 
+        margin-right: calc(var(--m-side) * -1) !important;
+        
+        position: sticky;
+        top: 80px; /* 모바일 헤더 높이 바인딩 */
+        background: var(--clr-bg);
+        z-index: 1000;
+        
         justify-content: flex-start;
-        overflow-x: auto;
+        align-items: center;
         flex-wrap: nowrap;
-        /* 모바일은 줄바꿈 대신 가로 스크롤 */
+        overflow-x: auto;
+        
+        /* 💡 실제 스크롤 내부 첫 단과 끝 단에만 단정한 마진 스페이싱 부여 */
+        padding: var(--s-2) var(--m-side) !important;
+        gap: var(--s-1);
+        
+        /* 스크롤바 클리어 */
         scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        border-bottom: 1px solid var(--clr-line);
+        box-sizing: border-box;
     }
 
     .filter-nav::-webkit-scrollbar {
@@ -1069,10 +1188,12 @@ img {
 
     .filter-btn {
         font-size: var(--fs-caption);
-        /* 모바일에서는 캡션 사이즈로 작게 */
-        padding: var(--s-1) var(--s-2);
-        flex-shrink: 0;
-        /* 글자가 눌리지 않도록 설정 */
+        padding: var(--s-2) var(--s-3);
+    }
+
+    .filter-btn::after {
+        left: var(--s-3);
+        right: var(--s-3);
     }
 
     .tag-container {
@@ -1080,8 +1201,35 @@ img {
         /* 태그 간격 조정 */
     }
 
-    .thumbnail-box {
-        aspect-ratio: 4 / 3;
+.thumbnail-box {
+        /* 💡 모바일에서 4/3으로 틀어쥐던 과거 로직을 삭제하거나 16/9로 강제 유지 */
+        aspect-ratio: 16 / 9 !important; 
+        border-radius: 0; /* 모바일 화면 끝과 맞닿을 때의 담백한 처리 (취향껏 유지) */
     }
+
+.h1 {
+        font-size: clamp(1.75rem, 5vw, 2.25rem); /* 모바일 헤더 대제목 크기 유동적 축소 */
+    }
+
+    .h2 {
+        font-size: calc(var(--fs-body) * 1.1) !important; /* 💡 모바일 1열 스택 시 타이틀이 너무 커서 깨지는 현상 방지 */
+        margin-bottom: 2px !important;
+    }
+
+    .body {
+        font-size: var(--fs-caption);
+    }
+
+    .tag {
+        font-size: calc(var(--fs-caption) * 0.95) !important; /* 태그 레이아웃의 과한 볼륨감 수축 */
+        letter-spacing: 0.04em;
+        margin-bottom: 2px !important;
+    }
+
+    .caption {
+        font-size: calc(var(--fs-caption) * 0.9) !important; /* 최하단 메타 데이터 서체 미세화 */
+        letter-spacing: 0.01em;
+    }
+
 
 }

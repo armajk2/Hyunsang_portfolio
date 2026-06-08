@@ -26,12 +26,12 @@ const WorkCard = ({ work, selectedFilters, categoryColors }) => {
 
       <div className="work-info">
         {/* [순서 1] 타이틀 */}
-        <h3 className="h2" style={{ marginBottom: '4px', fontWeight: '700' }}>
+        <h3 className="h2">
           {work.title}
         </h3>
         
         {/* [순서 2] UX 개선된 세부 카테고리 영역 */}
-        <div className="tag-container" style={{ marginBottom: '8px' }}>
+        <div className="tag-container">
           {work.subcategory && work.subcategory.map((sub, index) => {
             
             // 💡 UX 핵심 로직 리셋

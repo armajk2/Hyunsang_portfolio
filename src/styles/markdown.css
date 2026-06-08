@@ -1,7 +1,8 @@
-/* --- 1. Layout Base (WorkDetail Page) --- */
-/* --- Blog Page Layout Logic --- */
+/* ==========================================================================
+   01. Layout Base & Core Setup
+   ========================================================================= */
 
-/* 1. 기본 마크다운 이미지 곡률 적용 */
+/* 1. 기본 마크다운 이미지 곡률 및 정렬 적용 */
 .markdown-content .content-image {
     border-radius: 4px;
     display: block;
@@ -10,16 +11,20 @@
     border: 1px solid rgba(255, 0, 0, 0.05);
 }
 
-/* 3. 비디오 플레이어 곡률 적용 */
-.video-container video {
+/* 3. 비디오 플레이어 곡률 및 무드 적용 */
+.video-container video,
+.project-media-figure video {
     border-radius: 4px;
     width: 100%;
+    height: auto;
+    display: block;
 }
 
-/* 4. 그리드나 캐러셀 내부의 아이템들도 둥글게 (이미 클래스에 적용됨) */
+/* 4. 그리드나 캐러셀 내부의 아이템 레이아웃 곡률 통일 */
 .carousel-item img,
 .grid-2-column img,
-.grid-item img {
+.grid-item img,
+.project-media-figure img {
     border-radius: 4px;
 }
 
@@ -41,21 +46,17 @@
     padding-top: var(--s-6);
     padding-bottom: var(--s-4);
     margin-top: var(--s-6);
-    
 }
-
-
 
 .footer-main > div,
 .footer-main .footer-content {
-    /* 2번 기둥부터 시작해서 10칸을 차지 (2부터 12번 라인까지) */
     grid-column: 2 / span 10 !important;
-    
-    /* "Clear"한 정렬을 위해 필요시 추가 */
     width: 100%;
 }
 
-
+/* ==========================================================================
+   02. Blog Page Layout Logic
+   ========================================================================= */
 
 .blog-page-wrapper {
     margin-top: var(--s-4);
@@ -66,7 +67,7 @@
     margin-bottom: var(--s-4);
 }
 
-/* [WEB] 중앙 8칸 점유 (Column 3 ~ 10) */
+/* [WEB] 중앙 7칸 점유 (Column 4 ~ 10) */
 .blog-list-container {
     grid-column: 4 / span 7;
     width: 100%;
@@ -95,8 +96,7 @@
 }
 
 .blog-link-group:hover .blog-post-title {
-    color: var(--clr-text-brand);
-    /* 호버 시 브랜드 컬러로 강조 */
+    color: var(--clr-text-brand); /* 호버 시 브랜드 컬러로 강조 */
 }
 
 .date-text {
@@ -127,13 +127,14 @@
     border-bottom: 2px solid var(--clr-text-main);
 }
 
-/* --- Blog Detail Layout Logic --- */
+/* ==========================================================================
+   03. Blog & Work Detail Page Common Layout
+   ========================================================================= */
 
 .blog-detail-page {
     padding-bottom: var(--s-10);
 }
 
-/* 헤더 & 본문: 중앙 8컬럼 (3 ~ 10) */
 .blog-content-area,
 .blog-header {
     grid-column: 3 / span 8;
@@ -146,8 +147,10 @@
 }
 
 .blog-title {
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+    line-height: 1.15;
     letter-spacing: -0.04em;
+    word-break: keep-all;
 }
 
 .blog-meta {
@@ -167,27 +170,6 @@
     color: var(--clr-text-sub);
 }
 
-/* 목차(Aside): 우측 2컬럼 (11 ~ 12) */
-.blog-aside {
-    grid-column: 11 / span 2;
-    position: sticky;
-    top: calc(var(--h-header) + 80px);
-    align-self: start;
-    margin-top: var(--s-9);
-    padding-left: var(--s-4);
-    border-left: 1px solid var(--clr-line);
-}
-
-
-.toc-number {
-    margin-right: 8px;
-}
-
-.blog-detail-page {
-    padding-bottom: var(--s-10);
-}
-
-/* [WEB/TABLET] 12컬럼 중 중앙 8칸(Column 3 ~ 10) 점유 */
 .detail-body {
     grid-column: 3 / span 8;
     width: 100%;
@@ -203,15 +185,6 @@
     align-items: flex-start;
 }
 
-.blog-title {
-    /* 제목이 너무 길어져도 깨지지 않게 유동적 크기 조절 */
-    font-size: clamp(1.5rem, 4.5vw, 2.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.04em;
-    word-break: keep-all;
-}
-
-/* 이미지 및 구분선 */
 .markdown-hr {
     height: var(--s-9);
     width: 100%;
@@ -236,10 +209,9 @@
     margin-bottom: var(--s-1);
 }
 
-/* [3] 목차 (PC Only Aside) */
+/* 목차 (PC Only Aside) */
 .blog-aside {
     grid-column: 11 / span 2;
-    /* 11번부터 끝까지 */
     position: sticky;
     top: calc(var(--h-header) + 80px);
     align-self: start;
@@ -249,7 +221,7 @@
 }
 
 .toc-title {
-    font-size: 14x;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.1em;
     margin-bottom: var(--s-5);
@@ -278,8 +250,7 @@
     font-weight: 700;
 }
 
-/* work detail page */
-
+/* Work Detail Page Meta */
 .work-detail-page {
     padding-bottom: var(--s-4);
 }
@@ -296,7 +267,7 @@
 .meta-item {
     display: flex;
     gap: var(--s-3);
-    align-items: center;
+    align-items: start;
 }
 
 .meta-item .label {
@@ -310,27 +281,31 @@
     color: var(--clr-text-sub);
 }
 
-/* --- 2. Markdown Content Rendering Rules --- */
+/* ==========================================================================
+   04. New Architecture Custom Grid Rules (Markdown Components)
+   ========================================================================= */
 
 .markdown-content {
     width: 100%;
 }
 
-/* [중요] 텍스트 및 미디어 공통: 부모 영역(8칸/4칸)을 100% 채움 */
+/* [중요] 텍스트 및 모든 컴포넌트 에셋의 가폭 100% 매칭 강제화 */
 .markdown-content .body-text,
 .markdown-content .carousel-container,
 .markdown-content .grid-2-column,
 .markdown-content .grid-archive-6,
 .markdown-content .info-toggle,
+.markdown-content .project-archive-toggle,
+.markdown-content .project-media-figure,
 .markdown-content .mixed-grid,
 .markdown-content .section-title,
+.markdown-content .project-media-subtitle,
 .markdown-content .video-container,
 .markdown-content blockquote,
 .markdown-content p {
     width: 100% !important;
     max-width: 100% !important;
     margin-left: 0 !important;
-    /* 개별 마진 제거 (부모 그리드에 의존) */
     margin-right: 0 !important;
     word-break: keep-all;
     margin: var(--s-2) 0;
@@ -342,18 +317,75 @@
     font-weight: 500;
 }
 
-
-
-
-.markdown-content .content-image {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    /* 개별 마진 제거 (부모 그리드에 의존) */
-    margin-right: 0 !important;
-    word-break: keep-all;
+/* 💡 [신규 시스템 1] 이미지 바로 위의 소제목 규칙 (H3) */
+.markdown-content .project-media-subtitle {
+    font-size: var(--fs-h2);
+    font-weight: 600;
+    margin-top: var(--s-5) !important; /* 상단 미디어 에셋과의 일정한 구분 여백 */
+    margin-bottom: var(--s-2) !important;
+    color: var(--clr-text-main);
+    letter-spacing: -0.01em;
 }
 
+/* 💡 [신규 시스템 2] 이미지 단일 블록 및 하단 캡션 일체화 구조 (Figure) */
+.project-media-figure {
+    display: block;
+    margin: var(--s-4) 0 !important;
+}
+
+/* 💡 요청 사항: 이미지 밑 캡션 설명글 완벽 정중앙 배치 정렬 */
+.project-media-caption {
+    display: block;
+    width: 100%;
+    text-align: center; /* 캡션 텍스트 정중앙 배치 */
+    font-size: var(--fs-caption);
+    color: var(--clr-text-sub);
+    margin-top: var(--s-2);
+    margin-bottom: var(--s-3);
+    letter-spacing: -0.01em;
+}
+
+/* 💡 [신규 시스템 3] 다중 프로젝트 통합 파일용 아코디언 시스템 (Details) */
+.markdown-content .project-archive-toggle {
+    border-top: 1px solid var(--clr-line);
+    padding: var(--s-4) 0;
+    margin: var(--s-3) 0 !important;
+    width: 100%;
+}
+
+.markdown-content .project-archive-toggle:last-of-type {
+    border-bottom: 1px solid var(--clr-line); /* 마지막 아코디언 하단 닫는 선 */
+}
+
+.markdown-content .project-toggle-trigger {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: var(--fs-h2);
+    color: var(--clr-text-main);
+    padding: var(--s-2) 0;
+}
+
+.markdown-content .project-toggle-trigger::-webkit-details-marker {
+    display: none; /* 브라우저 기본 화살표 마커 완전 히든 처리 */
+}
+
+.markdown-content .project-toggle-trigger .toggle-status-icon {
+    font-size: var(--fs-caption);
+    color: var(--clr-text-caption);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: color var(--t-fast);
+}
+
+.markdown-content .project-archive-toggle[open] .project-toggle-trigger .toggle-status-icon {
+    color: var(--clr-brand-point); /* 열렸을 때 포인트 가시성 부여 */
+}
+
+/* 기존 공통 유틸리티 속성 */
 .markdown-content .section-title {
     font-size: var(--fs-h2);
     font-weight: 700;
@@ -361,7 +393,6 @@
     line-height: 1.2;
 }
 
-/* 미디어 하단 공백 제거 및 기본 간격 */
 .markdown-content img,
 .markdown-content video {
     display: block;
@@ -369,7 +400,9 @@
     height: auto;
 }
 
-/* --- 3. Grid Rules 세부 설정 --- */
+/* ==========================================================================
+   05. Grid Details & Custom Scrollbar Rules
+   ========================================================================= */
 
 .markdown-content .grid-archive-6 {
     display: grid;
@@ -380,7 +413,7 @@
 .markdown-content .grid-2-column {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--s-2);
+    gap: var(--gutter); /* 공통 스페이싱 시스템 거터 라인 바인딩 */
 }
 
 .markdown-content .mixed-grid {
@@ -400,35 +433,23 @@
     gap: var(--s-2);
     padding-bottom: var(--s-5);
     scroll-snap-type: x mandatory;
-    
-    /* 1. 파이어폭스용 스크롤바 두께 제어 (auto 또는 thin) */
     scrollbar-width: auto; 
-    /* 2. 파이어폭스용 스크롤바 색상 (트랙과 바의 색상 정의) */
     scrollbar-color: var(--clr-text-muted) transparent; 
 }
 
-/* 3. 크롬, 사파리, 엣지, 웨일용 스크롤바 스타일 커스텀 */
-
-/* 스크롤바 전체 영역 설정 (가로 스크롤이므로 height로 두께를 조절합니다) */
 .markdown-content .custom-scrollbar::-webkit-scrollbar {
-    height: 8px; /* 기존보다 도톰하게 두께 지정 (원하는 대로 10px, 12px 등으로 조절 가능) */
+    height: 8px;
 }
-
-/* 사용자가 마우스로 쥐는 스크롤 바(Thumb) */
 .markdown-content .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: var(--green-900); /* 시스템 보더 색상과 매칭하여 담백하게 처리 */
-    border-radius: 4px; /* 모서리를 둥글게 깎아 부드러운 인상 제공 */
+    background-color: var(--green-900);
+    border-radius: 4px;
     transition: background-color 0.2s ease;
 }
-
-/* 스크롤 바에 마우스를 올렸을 때(Hover) 변하는 색상 */
 .markdown-content .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: var(--green-50); /* 호버 시 조금 더 진해지도록 유도 */
+    background-color: var(--green-50);
 }
-
-/* 스크롤바가 지나가는 바닥 트랙(Track) */
 .markdown-content .custom-scrollbar::-webkit-scrollbar-track {
-    background-color: transparent; /* 배경을 투명하게 리셋하여 레이아웃을 Clear하게 유지 */
+    background-color: transparent;
 }
 
 .markdown-content .carousel-item {
@@ -449,19 +470,15 @@
     text-transform: uppercase;
 }
 
-
-
-/* 유튜브 비디오 컨테이너 시스템 */
 .youtube-video-container {
     position: relative;
-    padding-bottom: 56.25%; /* 16:9 시네마틱 비율 보장 */
+    padding-bottom: 56.25%;
     height: 0;
     overflow: hidden;
     width: 100%;
-    margin: var(--s-5) 0; /* 위아래 시스템 여백 */
-    background-color: #000000; /* 로딩 전 검은색 Reset 배경 */
+    margin: var(--s-5) 0;
+    background-color: #000000;
 }
-
 .youtube-video-container iframe {
     position: absolute;
     top: 0;
@@ -471,26 +488,21 @@
     border: 0;
 }
 
-
-/* =============================================
-   Responsive: Tablet & Mobile
-   ============================================= */
+/* ==========================================================================
+   06. Responsive: Tablet & Mobile Breakpoints
+   ========================================================================= */
 
 @media (max-width: 1024px) {
     .detail-body,
     .detail-header {
         grid-column: 2 / span 10;
-        /* 태블릿에선 조금 더 넓게 */
     }
-
     .blog-list-container {
         grid-column: 2 / span 10;
-        /* 태블릿은 조금 더 넓게 */
     }
-
 }
+
 @media (max-width: 768px) {
-    /* 1. 모든 요소를 4단 그리드 규격 안에 가둠 */
     .markdown-content .body-text,
     .markdown-content .carousel-container,
     .markdown-content .content-image,
@@ -498,63 +510,47 @@
     .markdown-content .grid-archive-6,
     .markdown-content .mixed-grid,
     .markdown-content .section-title,
+    .markdown-content .project-media-subtitle,
+    .markdown-content .project-media-figure,
+    .markdown-content .project-archive-toggle,
     .markdown-content .video-container,
     .markdown-content blockquote,
     .markdown-content p {
         grid-column: 1 / span 4 !important;
-
-        /* 너비는 부모 박스(그리드 영역) 안에서 100% */
         width: 100% !important;
         max-width: 100% !important;
-
-        /* 화면 끝으로 나가는 마진 트릭 삭제 및 0으로 초기화 */
         margin-left: 0 !important;
         margin-right: 0 !important;
         position: static;
-        /* position: relative 등 해제 */
         transform: none;
-
         box-sizing: border-box;
     }
 
-    /* 2. 6장 그리드: 아카이브 성격을 유지하기 위해 2열로 배치 */
-    /* (그리드 1칸의 크기가 작아지더라도 의도를 유지) */
     .markdown-content .grid-archive-6 {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
         gap: var(--s-1);
-        /* 4px 정도의 간격 */
     }
 
-    /* 3. 2단 그리드: 모바일 가독성을 위해 1열로 전환 */
+    /* 모바일 해상도 최적화: 2단 종대 배치를 1열 스택 배치로 붕괴 전환 */
     .markdown-content .grid-2-column {
         display: grid !important;
         grid-template-columns: 1fr !important;
-        gap: var(--s-2);
+        gap: var(--s-4) !important; /* 모바일 그리드간 수직 여백 확대 */
     }
 
-    /* 4. 이미지 캡션이나 세부 간격 조정 */
     .markdown-content img {
         border-radius: 0;
-        /* 현상님 취향에 따라 조정 */
         height: auto;
     }
 
-    /* 1. 리스트 컨테이너가 4칸 전체를 점유 */
-    /* 1. 블로그 리스트 컨테이너: 4칸 그리드를 강제로 가로질러 점유 */
     .blog-list-container {
-/* 4단 그리드 전체를 차지하여 중앙 정렬 효과 */
-        grid-column: 1 / span 12 !important;
-        
-        /* 만약 양옆에 아주 약간의 그리드 여백을 남기고 싶다면 */
         grid-column: 1 / span 4;
         padding: 0 1rem; 
-        
         width: 100%;
         margin: 0 auto;
     }
 
-    /* 2. 개별 아이템: 컨테이너의 100% 너비 확보 */
     .blog-post-item {
         grid-column: 1 / -1 !important;
         width: 100% !important;
@@ -564,11 +560,9 @@
         margin-right: 0 !important;
     }
 
-    /* 3. 링크 그룹 및 타이틀 강제 확장 */
     .blog-link-group {
         width: 100% !important;
         display: block !important;
-        /* flex 대신 block으로 너비 100% 확보 */
     }
 
     .blog-post-title {
@@ -576,7 +570,6 @@
         display: block !important;
         font-size: 1.2rem;
         white-space: normal !important;
-        /* 글자가 길면 아래로 떨어지게 */
     }
 
     .blog-content-area,
@@ -590,16 +583,9 @@
 
     .layout-container {
         display: grid !important;
-
-        /* [수정] grid-column이 아니라 template-columns를 4단으로 재설정해야 합니다. */
         grid-template-columns: repeat(4, 1fr) !important;
-
-        /* 기둥 사이 간격은 모바일에 맞게 시스템 변수나 적절한 수치(예: 20px)로 조정 */
         column-gap: var(--gutter, 20px) !important;
-
-        /* 양옆 여백(Side Margin) 설정 확인 */
         padding: 0 var(--m-side) !important;
-
         width: 100% !important;
         margin-top: var(--s-4) !important;
         margin-bottom: var(--s-4) !important;
@@ -607,27 +593,14 @@
 
     .layout-container-footer {
         display: grid !important;
-
-        /* [수정] grid-column이 아니라 template-columns를 4단으로 재설정해야 합니다. */
         grid-template-columns: repeat(4, 1fr) !important;
-
-        /* 기둥 사이 간격은 모바일에 맞게 시스템 변수나 적절한 수치(예: 20px)로 조정 */
         column-gap: var(--gutter, 20px) !important;
-
-        /* 양옆 여백(Side Margin) 설정 확인 */
         padding: 0 var(--m-side) !important;
-
         width: 100% !important;
         margin-top: var(--s-4) !important;
     }
 
-
-
-
-
-    /* 2. 헤더 및 본문: 4단 기둥의 1번부터 4번까지를 꽉 채움 */
     .detail-body {
-        /* 1번 기둥 시작 ~ 4번 기둥 끝까지 점유 */
         grid-column: 1 / span 4 !important;
         width: 100% !important;
         margin: 0 !important;
@@ -642,7 +615,6 @@
         align-items: flex-start;
     }
 
-    /* 3. 텍스트 요소: 기둥 안에 가두되, 가독성 여백(Padding)만 추가 */
     .blog-p,
     .blog-title {
         width: 100% !important;
@@ -650,14 +622,12 @@
         box-sizing: border-box;
     }
 
-    /* 5. 이미지: 기둥 4개를 빈틈없이 꽉 채움 (No Padding) */
     .blog-figure {
         grid-column: 1 / span 4 !important;
         width: 100% !important;
         margin: var(--s-6) 0 !important;
     }
 
-    /* 페이지네이션 */
     .pagination-wrapper {
         display: flex;
         justify-content: center;
@@ -668,5 +638,4 @@
     .meta-info {
         display: block;
     }
-
 }

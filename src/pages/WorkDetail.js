@@ -49,7 +49,7 @@ useEffect(() => {
             </div>
 
             <div className="meta-item">
-              <p className="caption label">Role</p>
+              <p className="caption label">Category</p>
               <p className="caption value">{work.category}</p>
             </div>
 

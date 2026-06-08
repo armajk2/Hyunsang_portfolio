@@ -179,4 +179,54 @@
     .about-email-link {
         font-size: var(--fs-h2);
     }
+
+
+    /* 💡 [핵심 교정] 블로그 메인 페이지 한정으로 부모 .layout-container의 4단 그리드 시스템을 완전히 붕괴시키고 플렉스로 리셋 */
+    main.layout-container.blog-page-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        /* 좌우 기본 패딩 시스템 오프셋 동기화 */
+        padding-left: var(--m-side) !important;
+        padding-right: var(--m-side) !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 상단 여백 보정용 더미 스페이서 레이어 히든 처리 */
+    main.layout-container.blog-page-wrapper .blog-top-spacer {
+        display: none !important;
+    }
+
+    /* 💡 내부 리스트 컨테이너가 플렉스 부모 밑에서 온전히 가로 폭 100%를 확보 */
+    .blog-list-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 개별 아카이브 리스트 항목 가폭 100% 확장 */
+    .blog-post-item {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-bottom: var(--s-4) !important;
+        margin-bottom: var(--s-4) !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .blog-link-group {
+        width: 100% !important;
+        display: block !important;
+    }
+
+    .blog-post-title {
+        font-size: 1.25rem !important;
+        line-height: 1.4 !important;
+        width: 100% !important;
+        white-space: normal !important;
+        word-break: keep-all !important;
+    }
 }
