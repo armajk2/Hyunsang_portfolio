@@ -185,13 +185,6 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-.num-font {
-    /* 폰트 자체의 자간 설정 */
-    letter-spacing: 1.15em;
-    /* 숫자의 간격을 일정하게 유지 (디자인적 정렬감) */
-    font-variant-numeric: tabular-nums;
-}
-
 a {
     text-decoration: none;
     color: inherit;

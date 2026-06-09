@@ -87,7 +87,7 @@ export const worksData = [
         id: "graphic-archive-web",
         folder: "graphic-archive-web",
         title: "Graphic Archive Web",
-        period: "2025.03 - 2026.07",
+        period: "2025.03 - 2025.07",
         category: "DIGITAL",
         subcategory: ["Web", "Graphic"],
         tools: ["React", "Three.js", "Figma", "JavaScript"],
