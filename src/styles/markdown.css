@@ -185,6 +185,47 @@
     align-items: flex-start;
 }
 
+/* 💡 마크다운 리스트 본문 (Unordered / Ordered List) 정밀 제어 */
+.detail-body ul,
+.detail-body ol {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: var(--s-4); /* 문단 간격과 동일하게 24px 하단 여백 부여 */
+}
+
+/* 💡 교정: 자잘해 보이던 리스트와 일반 본문 텍스트 크기를 1.2rem 마스터 스펙으로 완전 통일 */
+.detail-body p,
+.detail-body li,
+.markdown-content p,
+.markdown-content .body-text {
+    font-family: 'PretendardVar', sans-serif !important;
+    font-size: 20px !important;         /* 1.2rem 스펙이 왜곡 없이 완벽하게 출력되도록 격상 */
+    font-weight: 400 !important;          /* 미디엄 특유의 단정하고 맑은 일반 두께 고수 */
+    line-height: 1.85 !important;         /* 참조 사이트의 시원한 리듬감을 이식하는 행간 */
+    letter-spacing: 0.005em !important;   /* 가독성을 흐트러뜨리지 않는 미세 자간 처리 */
+    color: var(--clr-text-sub) !important; /* #666666 계열로 이성적인 톤 매칭 */
+    word-break: keep-all !important;
+}
+
+/* 문단 및 리스트 호흡 세부 마진 제어 */
+.detail-body p,
+.markdown-content p {
+    margin-top: 0 !important;
+    margin-bottom: var(--s-4) !important;
+}
+
+.detail-body li {
+    margin-bottom: var(--s-2) !important; /* 리스트 아이템 간의 간격을 8px로 조밀하게 정돈 */
+}
+
+/* 중첩된 리스트가 발생할 경우를 위한 여백 제어 */
+.detail-body li ul,
+.detail-body li ol {
+    margin-top: var(--s-2);
+    margin-bottom: 0;
+    padding-left: var(--s-3);
+}
+
 .markdown-hr {
     height: var(--s-9);
     width: 100%;
@@ -208,23 +249,26 @@
     margin-top: var(--s-2);
     margin-bottom: var(--s-1);
 }
+/* ==========================================================================
+   TOC Navigation System Detail Tuning (Medium Style Accent)
+   ========================================================================= */
 
-/* 목차 (PC Only Aside) */
 .blog-aside {
     grid-column: 11 / span 2;
     position: sticky;
-    top: calc(var(--h-header) + 80px);
+    top: calc(var(--h-header) + 60px);
     align-self: start;
-    margin-top: var(--s-9);
-    padding-left: var(--s-3);
-    border-left: 1px solid var(--clr-line);
+    margin-top: var(--s-8);
+    padding-left: 0; /* 기존 보더라인 제거 후 텍스트 자체 정렬로 변경 */
+    border-left: none;
 }
 
 .toc-title {
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.1em;
-    margin-bottom: var(--s-5);
+    letter-spacing: 0.08em;
+    margin-bottom: var(--s-4);
+    color: var(--clr-text-main);
     text-transform: uppercase;
 }
 
@@ -233,23 +277,60 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--s-4);
+    gap: var(--s-2); /* 간격을 더 조밀하게 정돈하여 한눈에 아키텍처 파악 유도 */
+}
+
+/* 💡 위계 분리: 서브 타이틀(H3)은 우측으로 들여쓰기 처리 */
+.toc-item.depth-3 {
+    padding-left: var(--s-3); 
 }
 
 .toc-link {
+    position: relative;
+    display: flex;
+    align-items: center;
     font-size: var(--fs-caption);
     text-decoration: none;
-    transition: all 0.3s ease;
     color: var(--clr-text-caption);
-    opacity: 0.5;
-}
-.toc-link.active {
-    color: var(--green-900);
-    font-size: var(--fs-caption);
-    opacity: 1;
-    font-weight: 700;
+    transition: color var(--t-fast) ease;
+    padding: var(--s-1) 0;
 }
 
+/* 💡 인터랙션: 활성화되었을 때 글자 색상을 어둡고 명확하게 고정 */
+.toc-link.active {
+    color: var(--clr-text-main) !important;
+    font-weight: 500;
+}
+
+/* 💡 에디토리얼 인디케이터 선 설계 */
+.toc-indicator {
+    position: absolute;
+    left: -16px;
+    width: 8px;
+    height: 1px;
+    background-color: var(--green-50); /* 브랜드 서브 초록 */
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-fast) cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* 💡 활성화 상태일 때만 인디케이터 선이 왼쪽에서 오른쪽으로 맑게 연장됨 */
+.toc-link.active .toc-indicator {
+    transform: scaleX(1);
+}
+
+.toc-text {
+    transition: transform var(--t-fast) ease;
+}
+
+/* 활성화 시 글씨가 오른쪽으로 2px 살짝 밀리며 구조감 형성 */
+.toc-link.active .toc-text {
+    transform: translateX(4px);
+}
+
+.toc-link:hover {
+    color: var(--clr-text-sub);
+}
 /* Work Detail Page Meta */
 .work-detail-page {
     padding-bottom: var(--s-4);
@@ -290,7 +371,6 @@
 }
 
 /* [중요] 텍스트 및 모든 컴포넌트 에셋의 가폭 100% 매칭 강제화 */
-.markdown-content .body-text,
 .markdown-content .carousel-container,
 .markdown-content .grid-2-column,
 .markdown-content .grid-archive-6,
@@ -301,8 +381,7 @@
 .markdown-content .section-title,
 .markdown-content .project-media-subtitle,
 .markdown-content .video-container,
-.markdown-content blockquote,
-.markdown-content p {
+.markdown-content blockquote {
     width: 100% !important;
     max-width: 100% !important;
     margin-left: 0 !important;
@@ -515,7 +594,9 @@
     .markdown-content .project-archive-toggle,
     .markdown-content .video-container,
     .markdown-content blockquote,
-    .markdown-content p {
+    .markdown-content p,
+    .detail-body p,
+    .detail-body li {
         grid-column: 1 / span 4 !important;
         width: 100% !important;
         max-width: 100% !important;
@@ -524,6 +605,14 @@
         position: static;
         transform: none;
         box-sizing: border-box;
+    }
+
+    /* 💡 모바일 환경 최적화: 모바일 본문 및 리스트 가독성 배율 보정 규칙 추가 */
+    .detail-body p,
+    .detail-body li,
+    .markdown-content p {
+        font-size: 1.05rem !important; /* 모바일 화면 폭을 고려한 정밀 스케일 다운 */
+        line-height: 1.75 !important;
     }
 
     .markdown-content .grid-archive-6 {
