@@ -51,7 +51,7 @@
     /* 그리드 제목 */
     --fs-body: 1.4rem;
     /* 일반 본문 */
-    --fs-caption: 1rem;
+    --fs-caption: 1.2rem;
     /* 기간, 카테고리, 푸터 */
     --fs-nav: 2rem;
     /* 메뉴 텍스트 */
@@ -650,22 +650,16 @@ img {
     top: var(--h-header);
     background: var(--clr-bg);
     z-index: 1000;
-    
     grid-column: 1 / -1;
     width: 100%;
-    
     display: flex;
-    justify-content: center; /* 한 가운데 정렬 */
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    
-    padding: var(--s-3) 0;
+    padding: var(--s-4) 0;
     gap: var(--s-1);
-    
-    border-bottom: 1px solid var(--clr-line);
     box-sizing: border-box;
 }
-
 /* 개별 버튼 기본 디자인 */
 .filter-btn {
     position: relative;

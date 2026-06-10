@@ -1,114 +1,147 @@
 /* ==========================================================================
-   Home.css - Refined Editorial Split Layout (v2)
+   Home.css - Re-calibrated Editorial Layout v4 (Typography & Spacing Fixed)
    ========================================================================== */
 
 .main-editorial-v2 {
     width: 100%;
-    min-height: calc(100vh - var(--h-header));
-    padding: 0 var(--m-side); /* 200px 공통 여백 상속 */
-    background-color: var(--clr-bg);
+    min-height: calc(80vh - var(--h-header));
+    padding: 0 var(--m-side); 
+    background-color: var(--clr-bg); 
     display: grid;
-    grid-template-columns: 1fr 1.5fr; /* 💡 1:1.5 좌우 비대칭 레이아웃 분할 */
-    gap: var(--gutter);
+    grid-template-columns: 1fr 1.6fr; /* 황금비에 가까운 1:1.6 분할로 우측 단 면적 확장 */
+    gap: var(--gutter); 
     align-items: stretch;
 }
 
-/* --- 좌측 여백 존 --- */
+/* --------------------------------------------------------------------------
+   좌측 단: 프로필 자산 및 슬로건 연쇄 구역
+   -------------------------------------------------------------------------- */
 .editorial-left-space {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end; /* 메타 정보를 화면 맨 하단에 안착 */
-    padding-bottom: var(--s-6);
-    border-right: 1px solid #E8EFE9; /* 부드러운 수직 가이드 라인 생성 */
+    justify-content: flex-start;
+    gap: var(--s-5); /* 이미지와 슬로건 사이의 호흡을 32px로 정돈 */
+    padding-top: var(--s-6); /* 상단 헤더와의 정렬 싱크 조정 */
+    padding-bottom: var(--s-6); 
+    border-right: 1px solid var(--green-10); 
 }
 
-.meta-system-zone {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-1);
+.editorial-profile-box {
+    width: 160px; /* 에디토리얼 비례에 맞춘 정밀 제어 크기 */
+    aspect-ratio: 3 / 4; 
+    overflow: hidden;
+    border: 1px solid var(--green-10); 
 }
 
-/* --- 우측 컨텐츠 존 (여기서만 내용이 전개되므로 전혀 무겁지 않음) --- */
-.editorial-right-contents {
-    display: flex;
-    flex-direction: column;
-    padding-left: var(--s-4); /* 수직 분할선과의 간격 격리 */
-    padding-top: var(--s-5);
-    padding-bottom: var(--s-6);
+.editorial-profile-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
 }
 
-/* 01. 슬로건 영역 스타일링 */
 .editorial-statement-block {
-    padding-bottom: var(--s-5);
-    border-bottom: 1px solid var(--clr-line); /* 짙은 초록 헤어라인 */
-    margin-bottom: var(--s-5);
+    width: 100%;
+    padding-right: var(--s-5); 
 }
 
 .hero-slogan-v2 {
     font-family: 'PretendardVar', sans-serif;
-    font-size: 3rem; /* 대제목이 사라진 대신 슬로건의 스케일을 키워 임팩트 확보 */
-    font-weight: 300;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    color: var(--clr-text-main);
-}
-.hero-slogan-v2 strong {
-    font-weight: 700;
-    color: var(--green-50);
+    font-size: var(--fs-h1); /* 3.8rem의 강렬한 스케일 */
+    font-weight: 200; /* 극도로 얇은 두께로 에디토리얼 고급감 연출 */
+    line-height: 1.15;
+    letter-spacing: -0.04em; /* 타이틀 특유의 끈끈한 자간 제어 */
+    color: var(--clr-text-main); 
 }
 
-/* 공통 라벨 */
+/* --------------------------------------------------------------------------
+   우측 단: 시스템 콘텐츠 빌드업 구역
+   -------------------------------------------------------------------------- */
+.editorial-right-contents {
+    display: flex;
+    flex-direction: column;
+    padding-left: var(--s-5); /* 좌측 단과의 시각적 대칭 */
+    padding-top: var(--s-6); 
+    padding-bottom: var(--s-6); 
+}
+
+.block-header-group {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: var(--s-2);
+}
+
 .section-index-label {
     display: block;
-    font-size: 0.75rem;
+    font-size: var(--fs-caption); /* 0.85rem 컴팩트 인덱스 */
     font-weight: 700;
-    color: var(--green-50);
-    letter-spacing: 0.05em;
-    margin-bottom: var(--s-3);
+    color: var(--clr-text-main);
+    letter-spacing: 0.08em; /* 인덱스는 자간을 넓혀 구조적 느낌 부여 */
+    text-transform: uppercase;
 }
 
-/* 02. 최신 작업 영역 스타일링 */
+.view-all-link {
+    font-family: 'PretendardVar', sans-serif;
+    font-size: var(--fs-caption);
+    font-weight: 500;
+    color: var(--clr-text-caption);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: color var(--t-fast);
+}
+
+.view-all-link:hover {
+    color: var(--green-50);
+}
+
+/* 01. Works 블록 */
 .editorial-works-block {
-    margin-bottom: var(--s-6);
+    border-top: 1px solid var(--clr-text-main); /* 보더를 더 명확히 감싸 단락을 이성적으로 분리 */
+    padding-top: var(--s-2);
+    margin-bottom: var(--s-7); /* 블록 간 간격을 80px로 띄워 맑은 레이아웃 확보 */
 }
 
 .works-peek-grid-v2 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--s-3);
+    grid-template-columns: repeat(3, 1fr); 
+    gap: var(--gutter); 
 }
 
 .peek-work-card-v2 {
     display: flex;
     flex-direction: column;
-    gap: var(--s-2);
+    gap: var(--s-2); 
 }
 
 .peek-thumb-box-v2 {
     width: 100%;
-    aspect-ratio: var(--img-ratio);
+    aspect-ratio: var(--img-ratio); 
     overflow: hidden;
-    border: 1px solid var(--clr-line);
+    border: 1px solid var(--green-10); 
+    background-color: var(--green-10);
 }
 
 .peek-thumb-box-v2 img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--t-smooth);
+    transition: transform var(--t-smooth); 
 }
 
 .peek-work-card-v2:hover .peek-thumb-box-v2 img {
-    transform: scale(var(--img-scale));
+    transform: scale(var(--img-scale)); 
 }
 
 .peek-work-info-v2 {
     display: flex;
     flex-direction: column;
+    gap: var(--s-1); /* 서체 간 조밀한 연쇄 효과 */
 }
 
 .peek-work-title-v2 {
-    font-size: 0.85rem;
+    font-size: var(--fs-body); /* 1.05rem의 정갈하고 이성적인 크기 */
     font-weight: 600;
     color: var(--clr-text-main);
     white-space: nowrap;
@@ -117,15 +150,17 @@
 }
 
 .peek-work-cat-v2 {
-    font-size: 0.75rem;
-    color: var(--clr-text-caption);
-    margin-top: 2px;
+    font-size: var(--fs-caption); /* 0.85rem 시스템 폰트 */
+    color: var(--clr-text-caption); 
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 
-/* 03. 블로그 영역 스타일링 (우측 단 너비에 종속되므로 콤팩트함) */
+/* 02. Blog 블록 */
 .editorial-blog-block {
-    border-top: 1px solid var(--clr-line);
-    padding-top: var(--s-4);
+    border-top: 1px solid var(--clr-text-main);
+    padding-top: var(--s-2); 
+    margin-bottom: var(--s-6); 
 }
 
 .blog-list-rows-v2 {
@@ -135,110 +170,102 @@
 
 .blog-row-item-v2 {
     display: grid;
-    grid-template-columns: 100px 1fr auto;
+    grid-template-columns: 120px 1fr auto; 
+    /* 💡 칼럼 사이에 시스템 구터(24px) 또는 여백 변수를 강제로 부여 */
+    gap: var(--gutter); 
     align-items: center;
-    padding: var(--s-3) 0;
-    border-bottom: 1px solid #E8EFE9;
-    transition: background-color var(--t-fast);
+    padding: var(--s-4) 0; 
+    border-bottom: 1px solid var(--green-10); 
+    transition: background-color var(--t-fast), padding var(--t-fast); 
 }
 
 .blog-row-item-v2:hover {
-    background-color: var(--green-10);
-    padding-left: var(--s-2);
-    padding-right: var(--s-2);
+    background-color: var(--green-10); 
+    padding-left: var(--s-3); 
+    padding-right: var(--s-3);
 }
 
 .blog-row-date-v2 {
-    font-size: 0.85rem;
-    color: var(--clr-text-caption);
+    font-size: var(--fs-body); /* 날짜를 단정한 크기로 변경 */
+    color: var(--clr-text-caption); 
+    font-family: 'PretendardVar', sans-serif;
 }
 
 .blog-row-title-v2 {
-    font-size: 1rem; /* 1.4rem에서 스케일을 낮추어 서브 인덱스 무드로 조정 */
-    font-weight: 500;
+    font-size: var(--fs-h2); /* 1.65rem으로 대폭 키워 리스트 제목의 존재감 확보 */
+    font-weight: 400; /* 미니멀 무드를 위해 서체 두께는 정갈하게 정돈 */
+    line-height: 1.3;
     color: var(--clr-text-main);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    padding-right: var(--s-4);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .blog-row-arrow-v2 {
-    font-size: 1rem;
-    color: var(--green-50);
+    font-size: var(--fs-h2);
+    color: var(--green-50); 
     transition: transform var(--t-fast);
 }
 
 .blog-row-item-v2:hover .blog-row-arrow-v2 {
-    transform: translateX(4px);
+    transform: translateX(6px); 
 }
 
-/* ==========================================================================
-   Home.css - UX & Detail Optimization
-   ========================================================================== */
-
-/* 상단 인덱스 라벨과 View All 링크를 묶는 양끝 정렬 컨테이너 */
-.block-header-group {
-    width: 100%;
+/* 03. 판권(Colophon) 아카이브 영역 */
+.meta-system-zone-right {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: var(--s-3); /* 16px */
+    justify-content: flex-end; 
+    align-items: center;
+    border-top: 1px solid var(--green-10); 
+    padding-top: var(--s-3); 
+    margin-top: auto; 
 }
 
-/* 기존 마진 규칙 리셋 (그룹 컨테이너에서 제어하므로) */
-.section-index-label {
-    margin-bottom: 0; 
-}
-
-/* 💡 신설: 에디토리얼 무드의 전체보기 링크 스타일 */
-.view-all-link {
-    font-family: 'PretendardVar', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--clr-text-caption); /* 평소에는 연한 가이드 톤 */
-    letter-spacing: 0.05em;
-    transition: color var(--t-fast);
-    position: relative;
-}
-
-/* 호버 시 현상님의 코어 시그니처 컬러인 짙은 초록색으로 맑게 변경 */
-.view-all-link:hover {
-    color: var(--green-50);
-}
-
-/* --- 기존 우측 블록 간격 미세 조정 --- */
-.editorial-works-block {
-    margin-bottom: var(--s-6);
-}
-
-.editorial-blog-block {
-    border-top: 1px solid var(--clr-line);
-    padding-top: var(--s-4);
-}
-
-/* 블로그 타이틀 마진 리셋 (텍스트 정렬 보정) */
-.blog-row-title-v2 {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--clr-text-main);
-    letter-spacing: -0.01em;
-    padding-right: var(--s-3);
-    /* 너무 길어질 경우를 대비한 안전 규칙 */
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis; 
+.meta-system-zone-right .discipline-tag {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    color: var(--clr-text-caption); 
+    letter-spacing: 0.06em;
 }
 
 /* ==========================================================================
-   Responsive Context
+   Responsive Context (반응형 교정)
    ========================================================================== */
+@media (max-width: 1400px) {
+    .main-editorial-v2 { padding: 0 var(--s-5); }
+}
+
 @media (max-width: 1200px) {
-    .main-editorial-v2 {
-        grid-template-columns: 1fr; /* 화면이 좁아지면 1단 탑다운 구조로 전환 */
-        padding: 0 var(--s-5);
+    .main-editorial-v2 { 
+        grid-template-columns: 1fr; 
+        padding: 0 var(--s-5); 
+        min-height: auto;
     }
-    .editorial-left-space {
-        display: none; /* 태블릿/모바일에서는 좌측 빈 칸 생략 */
+    .editorial-left-space { 
+        border-right: none; 
+        padding-top: var(--s-4);
+        padding-bottom: var(--s-2); 
+        gap: var(--s-3); 
     }
-    .editorial-right-contents {
-        padding-left: 0;
+    .editorial-profile-box { width: 130px; }
+    .hero-slogan-v2 { font-size: 2.6rem; }
+    .editorial-right-contents { padding-left: 0; padding-top: var(--s-4); }
+}
+
+@media (max-width: 768px) {
+    .main-editorial-v2 { padding: 0 var(--s-4); }
+    .hero-slogan-v2 { font-size: 1.85rem; }
+    .works-peek-grid-v2 { grid-template-columns: 1fr; gap: var(--s-4); }
+    .peek-work-title-v2 { font-size: var(--fs-h2); white-space: normal; }
+    
+    .blog-row-item-v2 {
+        grid-template-columns: 1fr;
+        align-items: flex-start;
+        gap: var(--s-1);
+        padding: var(--s-3) 0;
     }
+    .blog-row-title-v2 { font-size: var(--fs-h2); white-space: normal; }
+    .blog-row-arrow-v2 { display: none; }
 }
