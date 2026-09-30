@@ -86,7 +86,7 @@
     font-family: 'PretendardVar', sans-serif;
     font-size: var(--fs-caption);
     font-weight: 500;
-    color: var(--clr-text-caption);
+    color: var(--clr-text-caption) * 0.7;
     letter-spacing: 0.03em;
     text-transform: uppercase;
     transition: color var(--t-fast);

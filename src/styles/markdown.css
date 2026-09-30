@@ -126,7 +126,112 @@
     color: var(--clr-text-main);
     border-bottom: 2px solid var(--clr-text-main);
 }
+/* ==========================================================================
+   Work Detail: Process Toggle Module
+   ========================================================================= */
 
+.work-process-section {
+  grid-column: 3 / span 8;
+  width: 100%;
+  margin-top: var(--s-8);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--clr-line);
+}
+
+.process-toggle-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: var(--s-4) 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+  transition: opacity var(--t-fast);
+}
+
+.process-toggle-btn:hover {
+  opacity: 0.7;
+}
+
+.process-toggle-btn .toggle-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.process-tag {
+  font-family: 'PretendardVar', sans-serif;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--green-50);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.process-title {
+  font-family: 'PretendardVar', sans-serif;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--clr-text-main);
+  letter-spacing: -0.01em;
+}
+
+.toggle-action {
+  font-family: 'PretendardVar', sans-serif;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--clr-text-sub);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--clr-line);
+  padding: var(--s-1) var(--s-3);
+  border-radius: 4px;
+  transition: all var(--t-fast);
+}
+
+.process-toggle-btn.is-open .toggle-action {
+  background-color: var(--green-900);
+  color: var(--green-10);
+  border-color: var(--green-900);
+}
+
+.process-content-container {
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 1px dashed var(--clr-line);
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 태블릿 및 모바일 브레이크포인트 대응 */
+@media (max-width: 1024px) {
+  .work-process-section {
+    grid-column: 2 / span 10;
+  }
+}
+
+@media (max-width: 768px) {
+  .work-process-section {
+    grid-column: 1 / span 4 !important;
+    width: 100% !important;
+    margin-top: var(--s-6);
+  }
+  .process-title {
+    font-size: 1.2rem;
+  }
+}
 /* ==========================================================================
    03. Blog & Work Detail Page Common Layout
    ========================================================================= */

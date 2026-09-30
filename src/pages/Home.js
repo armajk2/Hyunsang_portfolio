@@ -59,7 +59,7 @@ const Main = () => {
                 {/* 01. 최신 작업 영역 */}
                 <section className="editorial-works-block">
                     <div className="block-header-group">
-                        <span className="section-index-label">LATEST WORKS</span>
+                        <span className="section-index-label">Works For CJ 제일제당</span>
                         <Link to="/works" className="view-all-link">VIEW ALL</Link>
                     </div>
 

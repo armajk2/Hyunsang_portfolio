@@ -12,6 +12,10 @@ export const worksData = [
             en: "en.md",
             ja: "ja.md"
         },
+        processFileName: {
+      ko: 'process_ko.md',
+      en: 'process_en.md'
+    },
         desc: "Greek yogurt branding system."
     }, {
         id: "WUDL",
