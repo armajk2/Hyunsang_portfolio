@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { worksData } from '../data/worksData';
 import { useLanguage } from '../context/LanguageContext';
 import MarkdownRenderer from '../components/MarkdownRenderer';
+import { workAssetBase, workPostPath } from '../utils/paths';
 import '../styles/markdown.css';
 
 const WorkDetail = () => {
@@ -21,11 +22,10 @@ const WorkDetail = () => {
     setProcessContent('');
 
     if (work) {
-      const safeFolder = work.folder.replace(/\s+/g, '').toLowerCase();
       const file = typeof work.fileName === 'object' ? work.fileName[lang] : work.fileName;
 
       // 1. 기본 완성본 마크다운 fetch
-      fetch(`/posts/works/${safeFolder}/${file}`)
+      fetch(workPostPath(work, file))
         .then(res => {
           if (!res.ok) throw new Error('File not found');
           return res.text();
@@ -38,7 +38,7 @@ const WorkDetail = () => {
         ? (typeof work.processFileName === 'object' ? work.processFileName[lang] : work.processFileName)
         : `process_${lang}.md`;
 
-      fetch(`/posts/works/${safeFolder}/${processFile}`)
+      fetch(workPostPath(work, processFile))
         .then(res => (res.ok ? res.text() : ''))
         .then(text => setProcessContent(text))
         .catch(() => setProcessContent(''));
@@ -78,7 +78,7 @@ const WorkDetail = () => {
 
         {/* 1. 완성본 영역 */}
         <div className="detail-body">
-          <MarkdownRenderer content={content} projectId={work.id} />
+          <MarkdownRenderer content={content} basePath={workAssetBase(work)} />
         </div>
 
         {/* 2. 기획/프로세스 하단 토글 영역 (기획 문서가 존재할 때만 렌더링) */}
@@ -100,8 +100,7 @@ const WorkDetail = () => {
 
 {isProcessOpen && (
   <div className="process-content-container">
-    {/* 💡 `${work.id}-process` 대신 `work.id`를 그대로 전달합니다 */}
-    <MarkdownRenderer content={processContent} projectId={work.id} />
+    <MarkdownRenderer content={processContent} basePath={workAssetBase(work)} />
   </div>
 )}
           </section>

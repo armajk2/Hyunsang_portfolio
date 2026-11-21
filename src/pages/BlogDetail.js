@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { blogData } from '../data/blogData';
 import { useLanguage } from '../context/LanguageContext';
 import MarkdownRenderer from '../components/MarkdownRenderer';
+import { blogPostBase, blogPostPath } from '../utils/paths';
 import '../styles/markdown.css';
 
 const BlogDetail = () => {
@@ -62,10 +63,9 @@ const BlogDetail = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
         if (post) {
-            const folder = post.folder;
             const file = typeof post.fileName === 'object' ? post.fileName[lang] : post.fileName;
-            
-            fetch(`/posts/blog/${folder}/${file}`)
+
+            fetch(blogPostPath(post, file))
                 .then(res => res.ok ? res.text() : Promise.reject())
                 .then(text => {
                     setContent(text);
@@ -144,7 +144,7 @@ const BlogDetail = () => {
                 </header>
 
                 <div className="detail-body">
-                    <MarkdownRenderer content={content}/>
+                    <MarkdownRenderer content={content} basePath={blogPostBase(post)}/>
                 </div>
 
                 {/* 💡 UI 개선: 계층 구조와 정밀한 인디케이터가 적용된 목차 구역 */}

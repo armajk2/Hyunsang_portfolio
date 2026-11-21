@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
+import { resolveMediaPath } from '../utils/paths';
 import '../styles/markdown.css';
 
 // ==========================================================================
@@ -65,10 +66,9 @@ const YoutubePlayer = ({ url, isFirst }) => {
 // ==========================================================================
 // 3. PDF 다운로드 카드 컴포넌트
 // ==========================================================================
-const PdfDownloadCard = ({ src, alt, projectId }) => {
-  const pureFileName = src.split('/').pop(); 
-  const previewFileName = pureFileName.replace(/\.pdf$/i, '-preview.webp');
-  const previewSrc = `/assets/works/${projectId}/${previewFileName}`;
+const PdfDownloadCard = ({ src, alt }) => {
+  // 미리보기 이미지는 PDF와 같은 폴더의 `<이름>-preview.webp`
+  const previewSrc = src.replace(/\.pdf$/i, '-preview.webp');
 
   return (
     <div className="pdf-archive-card" style={{ margin: '32px 0 56px 0', width: '100%' }}>
@@ -105,21 +105,11 @@ const PdfDownloadCard = ({ src, alt, projectId }) => {
 // ==========================================================================
 // MAIN RENDERING ENGINE
 // ==========================================================================
-const MarkdownRenderer = ({ content, projectId }) => {
+// basePath: 상대경로 미디어의 기준 폴더 (예: /assets/works/haruyo, /posts/blog/website)
+const MarkdownRenderer = ({ content, basePath }) => {
   let youtubeIndex = 0;
 
-  const transformSrc = (src) => {
-    if (!src) return '';
-    if (src.startsWith('http') || src.startsWith('/assets')) return src;
-    
-    const isPdf = /\.pdf$/i.test(src);
-    if (isPdf) return `/assets/works/${projectId}/${src}`;
-
-    const hasExtension = /\.(jpg|jpeg|png|gif|webp|mp4)$/i.test(src);
-    const fileName = hasExtension ? src : `${src}.webp`;
-    
-    return `/assets/works/${projectId}/${fileName}`;
-  };
+  const transformSrc = (src) => resolveMediaPath(src, basePath);
 
   const generateId = (text) => text?.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣-]/g, '') || '';
 
@@ -190,7 +180,7 @@ const MarkdownRenderer = ({ content, projectId }) => {
             // PDF 엔진
             const pdfFile = images.find(img => img.props.src?.toLowerCase().endsWith('.pdf'));
             if (pdfFile) {
-              return <PdfDownloadCard src={transformSrc(pdfFile.props.src)} alt={pdfFile.props.alt} projectId={projectId} />;
+              return <PdfDownloadCard src={transformSrc(pdfFile.props.src)} alt={pdfFile.props.alt} />;
             }
 
             // 이미지 1장 + 하단에 이탤릭체(*설명*)가 같이 묶여 들어온 경우
@@ -287,7 +277,7 @@ const MarkdownRenderer = ({ content, projectId }) => {
               return <YoutubePlayer url={props.src} isFirst={youtubeIndex === 1} />;
             }
             if (props.src?.toLowerCase().endsWith('.pdf')) {
-              return <PdfDownloadCard src={transformSrc(props.src)} alt={props.alt} projectId={projectId} />;
+              return <PdfDownloadCard src={transformSrc(props.src)} alt={props.alt} />;
             }
             return <img className="content-image" src={transformSrc(props.src)} alt={props.alt || ""} loading="lazy" />;
           }

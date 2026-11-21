@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { workThumbnail } from '../utils/paths';
 
 const WorkCard = ({ work, selectedFilters, categoryColors }) => {
-  const thumbPath = `/assets/works/${work.folder}/thumbnail.webp`;
+  const thumbPath = workThumbnail(work);
 
   const formatYear = (period) => {
     if (!period) return '';

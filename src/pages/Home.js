@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext'; // 💡 LanguageContext 임포트
 import { worksData } from '../data/worksData';
 import { blogData } from '../data/blogData';
+import { workThumbnail } from '../utils/paths';
 import '../styles/Home.css';
 
 const Main = () => {
@@ -67,7 +68,7 @@ const Main = () => {
                         {latestWorks.map((work) => (
                             <Link to={`/work/${work.id}`} key={work.id} className="peek-work-card-v2">
                                 <div className="peek-thumb-box-v2">
-                                    <img src={`/assets/works/${work.folder}/thumbnail.webp`} alt={work.title} />
+                                    <img src={workThumbnail(work)} alt={work.title} />
                                 </div>
                                 <div className="peek-work-info-v2">
                                     <span className="peek-work-title-v2">{work.title}</span>
