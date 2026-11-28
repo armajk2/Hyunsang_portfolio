@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import { resolveMediaPath } from '../utils/paths';
-import '../styles/markdown.css';
+import { slugify, textFromChildren } from '../utils/slug';
 
 // ==========================================================================
 // 1. 로컬 비디오 플레이어 컴포넌트
@@ -111,14 +111,6 @@ const MarkdownRenderer = ({ content, basePath }) => {
 
   const transformSrc = (src) => resolveMediaPath(src, basePath);
 
-  const generateId = (text) => text?.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣-]/g, '') || '';
-
-  const getTextFromChildren = (children) => {
-    return React.Children.toArray(children)
-      .map(child => typeof child === 'string' ? child : (child?.props?.children ? getTextFromChildren(child.props.children) : ''))
-      .join('').trim();
-  };
-
   // Carousel Drag
   const handleMouseDown = (e) => {
     const container = e.currentTarget;
@@ -144,12 +136,12 @@ const MarkdownRenderer = ({ content, basePath }) => {
         components={{
           // H2: 대단위 영역 분리 타이틀
           h2: ({node, children, ...props}) => (
-            <h2 id={generateId(getTextFromChildren(children))} className="section-title" {...props}>{children}</h2>
+            <h2 id={slugify(textFromChildren(children))} className="section-title" {...props}>{children}</h2>
           ),
-          
-          // H3: 이미지 바로 직전에 매칭되는 [소제목 시스템] 정의
+
+          // H3: 이미지 바로 직전에 매칭되는 [소제목 시스템] 정의 (블로그 목차 링크용 id 포함)
           h3: ({node, children, ...props}) => (
-            <h3 className="project-media-subtitle" {...props}>{children}</h3>
+            <h3 id={slugify(textFromChildren(children))} className="project-media-subtitle" {...props}>{children}</h3>
           ),
           
           // DETAILS & SUMMARY: 프로젝트별 통째로 접고 펼치는 아코디언 매칭

@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { workThumbnail } from '../utils/paths';
+import { getCategoryColor, workHasCategory } from '../constants/categories';
 
-const WorkCard = ({ work, selectedFilters, categoryColors }) => {
+const WorkCard = ({ work, selectedFilters }) => {
   const thumbPath = workThumbnail(work);
 
   const formatYear = (period) => {
@@ -30,8 +31,8 @@ const WorkCard = ({ work, selectedFilters, categoryColors }) => {
             let tagColor = '#818181'; 
             
             if (currentActiveCategory) {
-              if (work.category === currentActiveCategory) {
-                tagColor = categoryColors[currentActiveCategory] || categoryColors['DEFAULT'];
+              if (workHasCategory(work, currentActiveCategory)) {
+                tagColor = getCategoryColor(currentActiveCategory);
               } else {
                 tagColor = '#D1D1D1';
               }

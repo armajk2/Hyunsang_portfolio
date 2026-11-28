@@ -3,46 +3,31 @@ import { useParams } from 'react-router-dom';
 import { worksData } from '../data/worksData';
 import { useLanguage } from '../context/LanguageContext';
 import MarkdownRenderer from '../components/MarkdownRenderer';
+import { useMarkdown, pickLocalized } from '../hooks/useMarkdown';
 import { workAssetBase, workPostPath } from '../utils/paths';
-import '../styles/markdown.css';
 
 const WorkDetail = () => {
   const { id } = useParams();
   const { lang } = useLanguage();
-  const [content, setContent] = useState('');
-  const [processContent, setProcessContent] = useState('');
   const [isProcessOpen, setIsProcessOpen] = useState(false);
 
   const work = worksData.find(w => w.id === id);
 
+  // 1. 완성본 md
+  const content = useMarkdown(
+    work ? workPostPath(work, pickLocalized(work.fileName, lang)) : null,
+    'Content not available in this language.'
+  );
+
+  // 2. 기획/프로세스 md (processFileName이 없으면 process_<lang>.md, 파일이 없으면 섹션 숨김)
+  const processFile = work?.processFileName
+    ? pickLocalized(work.processFileName, lang)
+    : `process_${lang}.md`;
+  const processContent = useMarkdown(work && processFile ? workPostPath(work, processFile) : null);
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    setIsProcessOpen(false); // 프로젝트 변경 시 토글 초기화
-    setContent('');
-    setProcessContent('');
-
-    if (work) {
-      const file = typeof work.fileName === 'object' ? work.fileName[lang] : work.fileName;
-
-      // 1. 기본 완성본 마크다운 fetch
-      fetch(workPostPath(work, file))
-        .then(res => {
-          if (!res.ok) throw new Error('File not found');
-          return res.text();
-        })
-        .then(text => setContent(text))
-        .catch(() => setContent('Content not available in this language.'));
-
-      // 2. 기획/프로세스 마크다운 fetch (데이터에 processFileName이 있거나, 없으면 process.md 호출)
-      const processFile = work.processFileName
-        ? (typeof work.processFileName === 'object' ? work.processFileName[lang] : work.processFileName)
-        : `process_${lang}.md`;
-
-      fetch(workPostPath(work, processFile))
-        .then(res => (res.ok ? res.text() : ''))
-        .then(text => setProcessContent(text))
-        .catch(() => setProcessContent(''));
-    }
+    setIsProcessOpen(false); // 프로젝트·언어 변경 시 토글 초기화
   }, [work, lang]);
 
   if (!work) return <div className="layout-container">Project not found.</div>;

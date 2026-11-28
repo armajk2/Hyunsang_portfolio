@@ -1,16 +1,15 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useMemo, useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { blogData } from '../data/blogData';
 import { useLanguage } from '../context/LanguageContext';
 import MarkdownRenderer from '../components/MarkdownRenderer';
+import { useMarkdown, pickLocalized } from '../hooks/useMarkdown';
 import { blogPostBase, blogPostPath } from '../utils/paths';
-import '../styles/markdown.css';
+import { extractHeadings } from '../utils/slug';
 
 const BlogDetail = () => {
     const { id } = useParams();
     const { lang } = useLanguage();
-    const [content, setContent] = useState('');
-    const [toc, setToc] = useState([]);
     const [activeId, setActiveId] = useState('');
     
     // IntersectionObserver의 다중 감지를 방지하기 위한 가드 플래그
@@ -18,15 +17,6 @@ const BlogDetail = () => {
     const scrollTimeoutRef = useRef(null);
 
     const post = blogData.find(b => String(b.id) === id);
-
-    const generateId = (text) => {
-        if (!text) return '';
-        return text
-            .toLowerCase()
-            .trim()
-            .replace(/\s+/g, '-')
-            .replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣-]/g, '');
-    };
 
     // 💡 UX 개선: 부드럽고 정확한 스크롤 이동 로직
     const scrollToId = (targetId) => {
@@ -59,35 +49,15 @@ const BlogDetail = () => {
         scrollToId(targetId);
     };
 
-    // 데이터 페칭 및 TOC 추출
+    // md 불러오기 + 목차(## / ###) 추출
+    const content = useMarkdown(
+        post ? blogPostPath(post, pickLocalized(post.fileName, lang)) : null,
+        'Content not available.'
+    );
+    const toc = useMemo(() => extractHeadings(content), [content]);
+
     useEffect(() => {
         window.scrollTo(0, 0);
-        if (post) {
-            const file = typeof post.fileName === 'object' ? post.fileName[lang] : post.fileName;
-
-            fetch(blogPostPath(post, file))
-                .then(res => res.ok ? res.text() : Promise.reject())
-                .then(text => {
-                    setContent(text);
-                    
-                    // 정규식을 튜닝하여 ## (H2) 뿐만 아니라 ### (H3)까지 계층적으로 아카이빙
-                    const headingRegex = /^(##|###)\s+(.*)$/gm;
-                    const matches = [];
-                    let match;
-                    
-                    while ((match = headingRegex.exec(text)) !== null) {
-                        const type = match[1]; // '##' 또는 '###'
-                        const title = match[2].trim();
-                        matches.push({
-                            title,
-                            id: generateId(title),
-                            depth: type === '##' ? 2 : 3 // 💡 목차 위계 분리를 위한 Depth 정보 바인딩
-                        });
-                    }
-                    setToc(matches);
-                })
-                .catch(() => setContent('Content not available.'));
-        }
     }, [post, lang]);
 
     // 💡 UX 최적화: scroll 이벤트 대신 Intersection Observer를 사용하여 스크롤 성능 극대화 및 정확도 보정

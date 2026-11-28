@@ -48,12 +48,6 @@
     margin-top: var(--s-6);
 }
 
-.footer-main > div,
-.footer-main .footer-content {
-    grid-column: 2 / span 10 !important;
-    width: 100%;
-}
-
 /* ==========================================================================
    02. Blog Page Layout Logic
    ========================================================================= */
@@ -95,8 +89,9 @@
     transition: color var(--t-fast);
 }
 
+/* 호버 시 링크 색상을 그대로 상속 (원래 브랜드 컬러 의도였으나 변수가 정의되지 않아 상속색으로 표시되던 동작 유지) */
 .blog-link-group:hover .blog-post-title {
-    color: var(--clr-text-brand); /* 호버 시 브랜드 컬러로 강조 */
+    color: inherit;
 }
 
 .date-text {
@@ -159,15 +154,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--s-1);
-}
-
-.process-tag {
-  font-family: 'PretendardVar', sans-serif;
-  font-size: var(--fs-caption);
-  font-weight: 700;
-  color: var(--green-50);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .process-title {
@@ -236,43 +222,11 @@
    03. Blog & Work Detail Page Common Layout
    ========================================================================= */
 
-.blog-detail-page {
-    padding-bottom: var(--s-10);
-}
-
-.blog-content-area,
-.blog-header {
-    grid-column: 3 / span 8;
-    width: 100%;
-}
-
-.blog-header {
-    margin-top: var(--s-8);
-    margin-bottom: var(--s-7);
-}
-
 .blog-title {
     font-size: clamp(1.5rem, 4.5vw, 2.5rem);
     line-height: 1.15;
     letter-spacing: -0.04em;
     word-break: keep-all;
-}
-
-.blog-meta {
-    width: 100%;
-    border-top: 1px solid var(--clr-text-main);
-    padding-top: var(--s-3);
-    display: flex;
-    align-items: center;
-}
-
-.blog-meta .label {
-    font-weight: 700;
-    text-transform: uppercase;
-}
-.blog-meta .value {
-    margin-left: 12px;
-    color: var(--clr-text-sub);
 }
 
 .detail-body {
@@ -329,20 +283,6 @@
     margin-top: var(--s-2);
     margin-bottom: 0;
     padding-left: var(--s-3);
-}
-
-.markdown-hr {
-    height: var(--s-9);
-    width: 100%;
-}
-.blog-figure {
-    width: 100%;
-    margin: var(--s-6) 0;
-}
-.blog-img {
-    width: 100%;
-    height: auto;
-    display: block;
 }
 
 .blog-figcaption {
@@ -479,10 +419,8 @@
 .markdown-content .carousel-container,
 .markdown-content .grid-2-column,
 .markdown-content .grid-archive-6,
-.markdown-content .info-toggle,
 .markdown-content .project-archive-toggle,
 .markdown-content .project-media-figure,
-.markdown-content .mixed-grid,
 .markdown-content .section-title,
 .markdown-content .project-media-subtitle,
 .markdown-content .video-container,
@@ -600,25 +538,13 @@
     gap: var(--gutter); /* 공통 스페이싱 시스템 거터 라인 바인딩 */
 }
 
-.markdown-content .mixed-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s-4);
-    align-items: start;
-    margin: var(--s-4) 0;
-}
-.markdown-content .mixed-grid.txt-first {
-    grid-template-columns: 1fr 1.2fr;
-}
-
 .markdown-content .custom-scrollbar {
     display: flex;
     overflow-x: auto;
     gap: var(--s-2);
     padding-bottom: var(--s-5);
     scroll-snap-type: x mandatory;
-    scrollbar-width: auto; 
-    scrollbar-color: var(--clr-text-muted) transparent; 
+    scrollbar-width: auto;
 }
 
 .markdown-content .custom-scrollbar::-webkit-scrollbar {
@@ -639,19 +565,6 @@
 .markdown-content .carousel-item {
     flex: 0 0 85%;
     scroll-snap-align: start;
-}
-
-.markdown-content .info-toggle {
-    border-top: 1px solid var(--clr-line);
-    padding: var(--s-4) 0;
-}
-.markdown-content .toggle-trigger {
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    cursor: pointer;
-    font-weight: 500;
-    text-transform: uppercase;
 }
 
 .youtube-video-container {
@@ -692,7 +605,6 @@
     .markdown-content .content-image,
     .markdown-content .grid-2-column,
     .markdown-content .grid-archive-6,
-    .markdown-content .mixed-grid,
     .markdown-content .section-title,
     .markdown-content .project-media-subtitle,
     .markdown-content .project-media-figure,
@@ -738,18 +650,36 @@
         height: auto;
     }
 
+    /* 블로그 목록: 4단 그리드 대신 세로 플렉스로 전환 (예전에는 about.css에 있던 규칙) */
+    main.layout-container.blog-page-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: var(--m-side) !important;
+        padding-right: var(--m-side) !important;
+        box-sizing: border-box !important;
+    }
+
+    main.layout-container.blog-page-wrapper .blog-top-spacer {
+        display: none !important;
+    }
+
     .blog-list-container {
         grid-column: 1 / span 4;
-        padding: 0 1rem; 
-        width: 100%;
-        margin: 0 auto;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     .blog-post-item {
         grid-column: 1 / -1 !important;
         width: 100% !important;
         max-width: 100% !important;
-        margin-bottom: var(--s-3);
+        padding-bottom: var(--s-4) !important;
+        margin-bottom: var(--s-4) !important;
         margin-left: 0 !important;
         margin-right: 0 !important;
     }
@@ -762,17 +692,10 @@
     .blog-post-title {
         width: 100% !important;
         display: block !important;
-        font-size: 1.2rem;
+        font-size: 1.25rem !important;
+        line-height: 1.4 !important;
         white-space: normal !important;
-    }
-
-    .blog-content-area,
-    .blog-header {
-        grid-column: 1 / span 4 !important;
-    }
-
-    .blog-meta {
-        padding: var(--s-3) var(--s-5);
+        word-break: keep-all !important;
     }
 
     .layout-container {
@@ -809,17 +732,10 @@
         align-items: flex-start;
     }
 
-    .blog-p,
     .blog-title {
         width: 100% !important;
         max-width: 100% !important;
         box-sizing: border-box;
-    }
-
-    .blog-figure {
-        grid-column: 1 / span 4 !important;
-        width: 100% !important;
-        margin: var(--s-6) 0 !important;
     }
 
     .pagination-wrapper {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { worksData } from '../data/worksData';
+import { CATEGORIES, workHasCategory } from '../constants/categories';
 
 import LinkedInIcon from '../assets/icons/LinkedIn.png';
 import InstaIcon from '../assets/icons/Insta.png';
@@ -31,17 +32,11 @@ const Footer = () => {
         }
     ];
 
-    const categories = ['IDENTITY', 'GRAPHIC', 'DIGITAL', 'MOTION'];
-
-    const projectIndex = categories
+    const projectIndex = CATEGORIES
         .map(cat => ({
             category: cat,
             items: worksData
-                .filter(work => {
-                    if (!work.category) return false;
-                    const workCats = work.category.split(',').map(c => c.trim().toUpperCase());
-                    return workCats.includes(cat);
-                })
+                .filter(work => workHasCategory(work, cat))
                 .map(work => ({ name: work.title, id: work.id }))
         }))
         .filter(group => group.items.length > 0);

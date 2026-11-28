@@ -1,15 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { worksData } from '../data/worksData';
 import WorkCard from '../components/WorkCard';
+import { CATEGORIES, getCategoryColor, workHasCategory } from '../constants/categories';
 
-// 카테고리 활성화 시 언더라인 및 활성 상태 컬러 매칭용 시스템
-const CATEGORY_COLORS = {
-    'IDENTITY': '#FF6B6B',
-    'GRAPHIC': '#F5A623',
-    'DIGITAL': '#4A90E2',
-    'MOTION': '#01886b',
-    'DEFAULT': '#000000'
-};
+const navigationCategories = ['ALL', ...CATEGORIES];
 
 const Works = () => {
     // 세션 스토리지에서 마지막으로 선택한 필터 복원
@@ -17,15 +11,6 @@ const Works = () => {
         const savedFilter = sessionStorage.getItem('selected_portfolio_filter');
         return savedFilter ? [savedFilter] : [];
     });
-
-    const navigationCategories = ['ALL', 'IDENTITY', 'GRAPHIC', 'DIGITAL', 'MOTION'];
-
-    useEffect(() => {
-        const savedFilter = sessionStorage.getItem('selected_portfolio_filter');
-        if (savedFilter) {
-            setSelectedFilters([savedFilter]);
-        }
-    }, []);
 
     const toggleFilter = (cat) => {
         // 카테고리 클릭 시 화면 최상단 복귀
@@ -52,7 +37,7 @@ const Works = () => {
 
     const filteredWorks = selectedFilters.length === 0
         ? worksData
-        : worksData.filter(work => selectedFilters.includes(work.category));
+        : worksData.filter(work => selectedFilters.some(cat => workHasCategory(work, cat)));
 
     return (
         <main className="layout-container">
@@ -60,7 +45,7 @@ const Works = () => {
         {
             navigationCategories.map((cat) => {
                 const isActive = currentActive === cat;
-                const activeColor = cat === 'ALL' ? '#000000' : (CATEGORY_COLORS[cat] || CATEGORY_COLORS['DEFAULT']);
+                const activeColor = cat === 'ALL' ? '#000000' : getCategoryColor(cat);
 
                 return (
                     <button 
@@ -83,8 +68,7 @@ const Works = () => {
                         <WorkCard 
                             key={work.id} 
                             work={work} 
-                            selectedFilters={selectedFilters} 
-                            categoryColors={CATEGORY_COLORS}
+                            selectedFilters={selectedFilters}
                         />
                     ))
                 }
