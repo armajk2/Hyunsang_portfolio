@@ -45,7 +45,7 @@ const Works = () => {
         {
             navigationCategories.map((cat) => {
                 const isActive = currentActive === cat;
-                const activeColor = cat === 'ALL' ? '#000000' : getCategoryColor(cat);
+                const activeColor = getCategoryColor(cat); // ALL은 DEFAULT(검정)
 
                 return (
                     <button 

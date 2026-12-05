@@ -3,7 +3,8 @@ import { useParams } from 'react-router-dom';
 import { worksData } from '../data/worksData';
 import { useLanguage } from '../context/LanguageContext';
 import MarkdownRenderer from '../components/MarkdownRenderer';
-import { useMarkdown, pickLocalized } from '../hooks/useMarkdown';
+import { useMarkdown } from '../hooks/useMarkdown';
+import { pickLocalized } from '../utils/localize';
 import { workAssetBase, workPostPath } from '../utils/paths';
 
 const WorkDetail = () => {

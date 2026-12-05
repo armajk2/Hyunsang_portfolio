@@ -31,7 +31,3 @@ export const useMarkdown = (url, fallback = '') => {
 
   return text;
 };
-
-// 데이터의 fileName이 언어별 객체 또는 단일 문자열일 때 모두 처리
-export const pickLocalized = (value, lang) =>
-  value && typeof value === 'object' ? value[lang] : value;

@@ -9,6 +9,13 @@ export const CATEGORY_COLORS = {
   DEFAULT: '#000000',
 };
 
+// WorkCard 태그 색상: 필터 없음 / 다른 카테고리가 선택되어 흐리게 표시될 때
+export const TAG_COLORS = {
+  DEFAULT: '#818181',
+  INACTIVE: '#D1D1D1',
+};
+
+// 'ALL'처럼 목록에 없는 값은 DEFAULT(검정)
 export const getCategoryColor = (category) =>
   CATEGORY_COLORS[category] || CATEGORY_COLORS.DEFAULT;
 

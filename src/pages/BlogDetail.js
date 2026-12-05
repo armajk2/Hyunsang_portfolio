@@ -3,7 +3,8 @@ import { useParams } from 'react-router-dom';
 import { blogData } from '../data/blogData';
 import { useLanguage } from '../context/LanguageContext';
 import MarkdownRenderer from '../components/MarkdownRenderer';
-import { useMarkdown, pickLocalized } from '../hooks/useMarkdown';
+import { useMarkdown } from '../hooks/useMarkdown';
+import { pickLocalized } from '../utils/localize';
 import { blogPostBase, blogPostPath } from '../utils/paths';
 import { extractHeadings } from '../utils/slug';
 
